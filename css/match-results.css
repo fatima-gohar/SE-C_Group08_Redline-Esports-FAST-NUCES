@@ -2,6 +2,22 @@
    Redline Esports - Match Results Page Styles (Prototype + Theme)
    ========================================================================== */
 
+/* Page-specific variables missing from shared style.css */
+:root {
+  --bg-page: #0b0b0f;
+  --bg-surface-alt: #161a27;
+  --bg-hover: #1b2030;
+  --red-dark: #c51626;
+  --red-soft: rgba(237, 38, 56, 0.14);
+  --text-light: #e5e7eb;
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --transition: 0.2s ease;
+}
+
 .results-page {
   padding: 3rem 0 1rem;
 }
