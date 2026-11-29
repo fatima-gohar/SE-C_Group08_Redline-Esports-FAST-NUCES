@@ -49,15 +49,20 @@ input:focus-visible {
     transform: translateY(-2px);
 }
 
-.tournament-card-top {
-    display: flex;
+.tournament-card-main {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "icon badge"
+        "content content";
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1.1rem;
+    column-gap: 1rem;
+    row-gap: 1.1rem;
+    margin-bottom: 1.25rem;
 }
 
 .tournament-icon {
+    grid-area: icon;
     width: 50px;
     height: 50px;
     border-radius: 10px;
@@ -71,6 +76,8 @@ input:focus-visible {
 }
 
 .days-badge {
+    grid-area: badge;
+    justify-self: end;
     font-size: 0.8rem;
     font-weight: 700;
     padding: 0.35rem 0.7rem;
@@ -87,11 +94,22 @@ input:focus-visible {
     border-color: var(--border-color);
 }
 
+.tournament-card-content {
+    grid-area: content;
+    min-width: 0;
+}
+
 .tournament-name {
     font-size: 1.2rem;
     font-weight: 800;
     color: var(--text-white);
     margin-bottom: 0.6rem;
+}
+
+.tournament-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 /* Game Tag Pills */
@@ -147,7 +165,7 @@ input:focus-visible {
     color: var(--text-white);
     font-size: 0.9rem;
     font-weight: 600;
-    margin-bottom: 1.25rem;
+    margin-bottom: 0;
 }
 
 .tournament-spots.is-full {
@@ -156,6 +174,17 @@ input:focus-visible {
 
 .tournament-actions {
     margin-top: auto;
+    width: 100%;
+}
+
+.tournament-actions .btn-redline {
+    width: 100%;
+}
+
+.tournaments-toggle-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
 }
 
 /* Buttons */
@@ -316,15 +345,72 @@ input:focus-visible {
         padding: 2.5rem 0 3.5rem;
     }
 
+    #tournamentsGrid {
+        --bs-gutter-y: 0.75rem;
+    }
+
+    .tournament-card {
+        padding: 0.95rem 1rem;
+    }
+
+    .tournament-card-main {
+        grid-template-columns: 44px 1fr;
+        grid-template-areas:
+            "icon content"
+            "icon badge";
+        align-items: start;
+        column-gap: 0.85rem;
+        row-gap: 0.45rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .tournament-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.35rem;
+    }
+
+    .days-badge {
+        justify-self: start;
+        font-size: 0.75rem;
+        padding: 0.22rem 0.6rem;
+    }
+
+    .tournament-name {
+        font-size: 1.02rem;
+        margin-bottom: 0.35rem;
+    }
+
+    .tournament-details {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.35rem 0.65rem;
+    }
+
+    .game-badge {
+        margin-bottom: 0;
+    }
+
+    .tournament-meta,
+    .tournament-spots {
+        font-size: 0.84rem;
+        margin-bottom: 0;
+    }
+
     .modal-dialog {
         margin: 0.75rem;
         max-width: calc(100vw - 1.5rem);
     }
 
     .form-control,
-    .btn-redline,
-    .btn-redline-outline {
+    .btn-redline {
         width: 100%;
+    }
+
+    .btn-redline-outline {
+        width: auto;
+        min-width: 180px;
     }
 
     .site-footer .d-flex {
