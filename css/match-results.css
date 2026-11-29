@@ -341,3 +341,112 @@
     font-size: 0.74rem;
   }
 }
+
+/* Page Container & Modals (Migrated from old style.css)
+   -------------------------------------------------------------------------- */
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(1240px, 92%);
+  margin-inline: auto;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background-color: rgba(5, 6, 10, 0.8);
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-card {
+  width: min(440px, 100%);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--red);
+  border-radius: var(--radius-md, 10px);
+  padding: 1.5rem;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.modal-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.modal-title span {
+  color: var(--red);
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  background-color: var(--bg-page, #0a0c12);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius-sm, 6px);
+  color: var(--white);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-light, #e5e7eb);
+}
+
+.form-group input,
+.form-group select {
+  padding: 0.6rem 0.75rem;
+  background-color: var(--bg-page, #0a0c12);
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  border-radius: var(--radius-sm, 6px);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--red);
+}
+
+.modal-feedback {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-sm, 6px);
+  background-color: var(--red-soft, rgba(239, 35, 60, 0.14));
+  border: 1px solid var(--red);
+  font-size: 0.88rem;
+}
