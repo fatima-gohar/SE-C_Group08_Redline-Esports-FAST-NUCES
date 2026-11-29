@@ -18,11 +18,11 @@ Redline Esports is a university esports platform designed to provide students wi
 
 
 
-Live Website: \[Add your deployed website URL]
+Live Website: https://fatima-gohar.github.io/SE-C\_Group08\_Redline-Esports-FAST-NUCES/
 
 
 
-Google Form: \[Add your Google Form URL]
+Google Form: https://forms.gle/zy9xU85LWaPwr5BX9
 
 
 
@@ -87,8 +87,4 @@ Google Form: \[Add your Google Form URL]
 | Zohad | I26-3152 | University Rankings, Hall of Fame, Gaming News | University rankings, esports achievements and gaming news |
 
 | Sudais Khan | I26-3154 | Media Gallery, Contact Us, About Us | Media gallery, contact information and website introduction |
-
-
-
-
 
