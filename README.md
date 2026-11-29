@@ -18,7 +18,7 @@ Redline Esports is a university esports platform designed to provide students wi
 
 
 
-Live Website: https://fatima-gohar.github.io/SE-C\_Group08\_Redline-Esports-FAST-NUCES/
+Live Website: https://fatima-gohar.github.io/SE-C_Group08_Redline-Esports-FAST-NUCES/
 
 
 
