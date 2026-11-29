@@ -1,76 +1,76 @@
-// Tournament entries for Redline Esports (all future dates after 2026-11-29).
+// Tournament entries for Redline Esports (5 allowed games, dates 2026-12-06 to 2027-01-31).
 const TOURNAMENTS = [
     {
-        id: "val-winter-clash",
-        name: "FAST Valorant Winter Clash",
+        id: "redline-valorant-cup",
+        name: "Redline Valorant Cup",
         game: "Valorant",
-        date: "2026-12-12",
+        date: "2026-12-08",
         emoji: "\uD83C\uDFAF",
         spotsTotal: 16,
         spotsTaken: 11
     },
     {
-        id: "cs2-redline-major",
-        name: "Redline CS2 Campus Major",
+        id: "fast-cs2-showdown",
+        name: "FAST CS2 Showdown",
         game: "CS2",
-        date: "2026-12-19",
+        date: "2026-12-14",
         emoji: "\uD83D\uDCA3",
         spotsTotal: 12,
-        spotsTaken: 9
+        spotsTaken: 12
     },
     {
-        id: "fifa-nuces-cup",
-        name: "NUCES FIFA Knockout Cup",
-        game: "FIFA",
-        date: "2026-12-26",
-        emoji: "\u26BD",
-        spotsTotal: 32,
-        spotsTaken: 24
-    },
-    {
-        id: "tekken8-iron-fist",
-        name: "Tekken 8 Iron Fist Open",
-        game: "Tekken 8",
-        date: "2027-01-09",
-        emoji: "\uD83E\uDD4A",
-        spotsTotal: 24,
-        spotsTaken: 17
-    },
-    {
-        id: "pubgm-squad-showdown",
-        name: "PUBG Mobile Squad Showdown",
-        game: "PUBG Mobile",
-        date: "2027-01-16",
+        id: "nuces-bgmi-royale",
+        name: "NUCES BGMI Battle Royale",
+        game: "BGMI",
+        date: "2026-12-20",
         emoji: "\uD83E\uDE82",
         spotsTotal: 20,
         spotsTaken: 14
     },
     {
-        id: "rocket-league-arena",
-        name: "Rocket League Arena Series",
-        game: "Rocket League",
-        date: "2027-01-24",
-        emoji: "\uD83D\uDE97",
+        id: "redline-cod-ops",
+        name: "Redline COD Winter Ops",
+        game: "COD",
+        date: "2026-12-28",
+        emoji: "\u2694\uFE0F",
         spotsTotal: 16,
         spotsTaken: 10
     },
     {
-        id: "lol-summoner-cup",
-        name: "League of Legends Summoner Cup",
-        game: "League of Legends",
-        date: "2027-02-07",
-        emoji: "\u2694\uFE0F",
-        spotsTotal: 12,
-        spotsTaken: 7
+        id: "fast-fortnite-arena",
+        name: "FAST Fortnite Arena Cup",
+        game: "Fortnite",
+        date: "2027-01-05",
+        emoji: "\uD83C\uDFC6",
+        spotsTotal: 24,
+        spotsTaken: 18
     },
     {
-        id: "ow2-redline-circuit",
-        name: "Overwatch 2 Redline Circuit",
-        game: "Overwatch 2",
-        date: "2027-02-14",
-        emoji: "\uD83C\uDFC6",
-        spotsTotal: 10,
-        spotsTaken: 6
+        id: "valorant-campus-masters",
+        name: "Valorant Campus Masters",
+        game: "Valorant",
+        date: "2027-01-12",
+        emoji: "\uD83C\uDFAF",
+        spotsTotal: 16,
+        spotsTaken: 9
+    },
+    {
+        id: "cs2-islamabad-open",
+        name: "CS2 Islamabad Open",
+        game: "CS2",
+        date: "2027-01-21",
+        emoji: "\uD83D\uDCA3",
+        spotsTotal: 16,
+        spotsTaken: 11
+    },
+    {
+        id: "bgmi-squad-series",
+        name: "BGMI Squad Series",
+        game: "BGMI",
+        date: "2027-01-30",
+        emoji: "\uD83E\uDE82",
+        spotsTotal: 25,
+        spotsTaken: 19
     }
 ];
 
@@ -191,6 +191,18 @@ function getTournamentStatus(tournament, registeredIds) {
     };
 }
 
+// Return the CSS modifier class for one of the 5 allowed game badges.
+function getGameBadgeClass(gameName) {
+    const classMap = {
+        "Valorant": "game-valorant",
+        "CS2": "game-cs2",
+        "COD": "game-cod",
+        "Fortnite": "game-fortnite",
+        "BGMI": "game-bgmi"
+    };
+    return classMap[gameName] || "game-valorant";
+}
+
 // Build a single tournament card DOM column using textContent for all data.
 function createTournamentCard(tournament, registeredIds) {
     const status = getTournamentStatus(tournament, registeredIds);
@@ -221,9 +233,9 @@ function createTournamentCard(tournament, registeredIds) {
     titleEl.className = "tournament-name";
     titleEl.textContent = tournament.name;
 
-    const gameEl = document.createElement("p");
-    gameEl.className = "tournament-game";
-    gameEl.textContent = tournament.game;
+    const gameBadgeEl = document.createElement("span");
+    gameBadgeEl.className = "game-badge " + getGameBadgeClass(tournament.game);
+    gameBadgeEl.textContent = tournament.game;
 
     const dateEl = document.createElement("p");
     dateEl.className = "tournament-meta";
@@ -252,7 +264,7 @@ function createTournamentCard(tournament, registeredIds) {
 
     card.appendChild(topRow);
     card.appendChild(titleEl);
-    card.appendChild(gameEl);
+    card.appendChild(gameBadgeEl);
     card.appendChild(dateEl);
     card.appendChild(spotsEl);
     card.appendChild(actionsEl);
