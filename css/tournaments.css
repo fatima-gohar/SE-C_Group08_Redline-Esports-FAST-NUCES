@@ -91,16 +91,50 @@ input:focus-visible {
     font-size: 1.2rem;
     font-weight: 800;
     color: var(--text-white);
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.6rem;
 }
 
-.tournament-game {
-    font-size: 0.85rem;
+/* Game Tag Pills */
+.game-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
     font-weight: 700;
-    color: var(--red2);
+    letter-spacing: 0.6px;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
     margin-bottom: 0.85rem;
+}
+
+.game-valorant {
+    background-color: rgba(225, 29, 46, 0.16);
+    color: #ff6b78;
+    border: 1px solid rgba(225, 29, 46, 0.45);
+}
+
+.game-cs2 {
+    background-color: rgba(59, 130, 246, 0.16);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+}
+
+.game-cod {
+    background-color: rgba(34, 197, 94, 0.16);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+}
+
+.game-fortnite {
+    background-color: rgba(168, 85, 247, 0.16);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.45);
+}
+
+.game-bgmi {
+    background-color: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.45);
 }
 
 .tournament-meta {
