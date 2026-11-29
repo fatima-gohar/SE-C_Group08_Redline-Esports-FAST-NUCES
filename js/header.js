@@ -1,4 +1,4 @@
-// Toggle the 3-bar all-pages dropdown menu and close it on outside click or Escape.
+﻿// Toggle the 3-bar all-pages dropdown menu and close it on outside click or Escape.
 function initHeaderMenu() {
     const menuBtn = document.getElementById("menuBtn");
     const allPagesMenu = document.getElementById("allPagesMenu");

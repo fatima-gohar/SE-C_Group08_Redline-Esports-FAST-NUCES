@@ -1,0 +1,339 @@
+/* ==========================================================================
+   Redline Esports - Tournaments Page Styles
+   ========================================================================== */
+
+/* Visible Focus States */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--red2);
+    outline-offset: 2px;
+}
+
+.tournaments-section {
+    padding: 3.5rem 0 4.5rem;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.page-title {
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    font-weight: 800;
+    color: var(--text-white);
+    margin-bottom: 0.5rem;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+/* Tournament Cards */
+.tournament-card {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.tournament-card:hover {
+    border-color: var(--accent-red);
+    transform: translateY(-2px);
+}
+
+.tournament-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.1rem;
+}
+
+.tournament-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.65rem;
+    flex-shrink: 0;
+}
+
+.days-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background-color: var(--error-bg);
+    color: var(--red2);
+    border: 1px solid rgba(225, 29, 46, 0.35);
+    white-space: nowrap;
+}
+
+.days-badge.status-closed {
+    background-color: var(--bg-input);
+    color: var(--text-muted);
+    border-color: var(--border-color);
+}
+
+.tournament-name {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text-white);
+    margin-bottom: 0.6rem;
+}
+
+/* Game Tag Pills */
+.game-badge {
+    display: inline-block;
+    width: fit-content;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
+}
+
+.game-valorant {
+    background-color: rgba(225, 29, 46, 0.16);
+    color: #ff6b78;
+    border: 1px solid rgba(225, 29, 46, 0.45);
+}
+
+.game-cs2 {
+    background-color: rgba(59, 130, 246, 0.16);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.45);
+}
+
+.game-cod {
+    background-color: rgba(34, 197, 94, 0.16);
+    color: #4ade80;
+    border: 1px solid rgba(34, 197, 94, 0.45);
+}
+
+.game-fortnite {
+    background-color: rgba(168, 85, 247, 0.16);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.45);
+}
+
+.game-bgmi {
+    background-color: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.tournament-meta {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 0.45rem;
+}
+
+.tournament-spots {
+    color: var(--text-white);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+.tournament-spots.is-full {
+    color: var(--red2);
+}
+
+.tournament-actions {
+    margin-top: auto;
+}
+
+/* Buttons */
+.btn-redline {
+    background-color: var(--accent-red);
+    border: 1px solid var(--accent-red);
+    color: var(--text-white);
+    font-weight: 700;
+    min-height: 44px;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-redline:hover,
+.btn-redline:focus {
+    background-color: var(--accent-red-hover);
+    border-color: var(--accent-red-hover);
+    color: var(--text-white);
+}
+
+.btn-redline:disabled {
+    background-color: var(--bg-input);
+    border-color: var(--border-color);
+    color: var(--text-muted);
+    opacity: 0.85;
+    cursor: not-allowed;
+}
+
+.btn-redline.is-registered:disabled {
+    background-color: var(--success-bg);
+    border-color: var(--success-color);
+    color: var(--success-color);
+    opacity: 1;
+}
+
+.btn-redline-outline {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    color: var(--text-white);
+    font-weight: 700;
+    min-height: 44px;
+    padding: 0.65rem 2rem;
+    border-radius: 8px;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-redline-outline:hover,
+.btn-redline-outline:focus {
+    background-color: var(--bg-input);
+    border-color: var(--accent-red);
+    color: var(--text-white);
+}
+
+.empty-state {
+    text-align: center;
+    color: var(--text-muted);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 2rem;
+    margin: 0;
+}
+
+/* Modal Styling */
+.modal-content {
+    background-color: var(--bg-surface);
+    color: var(--text-white);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-header .btn-close {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.modal-meta {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-bottom: 1.15rem;
+}
+
+.form-label {
+    color: var(--text-white);
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.form-control {
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-white);
+    min-height: 44px;
+    border-radius: 8px;
+}
+
+.form-control::placeholder {
+    color: var(--muted);
+}
+
+.form-control:focus {
+    background-color: var(--bg-input);
+    color: var(--text-white);
+    border-color: var(--accent-red);
+    box-shadow: 0 0 0 0.2rem rgba(225, 29, 46, 0.2);
+}
+
+.form-control.is-invalid {
+    border-color: var(--error-color);
+}
+
+.field-error {
+    color: var(--red2);
+    font-size: 0.85rem;
+    margin: 0.35rem 0 0;
+    min-height: 1.15rem;
+}
+
+/* Confirmation Screen */
+.success-view {
+    text-align: center;
+    padding: 1rem 0.5rem 0.5rem;
+}
+
+.success-icon {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background-color: var(--success-bg);
+    color: var(--success-color);
+    border: 2px solid var(--success-color);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+}
+
+.success-heading {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--text-white);
+    margin-bottom: 0.75rem;
+}
+
+.success-text {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.55;
+}
+
+/* Mobile Responsive Adjustments (under 768px) */
+@media (max-width: 767.98px) {
+    .tournaments-section {
+        padding: 2.5rem 0 3.5rem;
+    }
+
+    .modal-dialog {
+        margin: 0.75rem;
+        max-width: calc(100vw - 1.5rem);
+    }
+
+    .form-control,
+    .btn-redline,
+    .btn-redline-outline {
+        width: 100%;
+    }
+
+    .site-footer .d-flex {
+        flex-direction: column !important;
+        text-align: center;
+    }
+
+    .social-link {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
