@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="../images/redline-logo.svg" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/game-categories.css" />
+  <link rel="stylesheet" href="../css/match-results.css" />
 </head>
 <body>
   <header class="site-header">
@@ -71,7 +72,8 @@
   </header>
 
   <main>
-    <section class="categories-page">
+    <!-- Main View: Game Categories -->
+    <section id="categoriesView" class="categories-page">
       <div class="container">
         <div class="page-intro">
           <span class="page-eyebrow">Pick Your Battle</span>
@@ -97,6 +99,77 @@
         <p id="emptySearchState" class="empty-search-state" hidden>No games match your search. Try Valorant, COD, Fortnite, BGMI, or CS2.</p>
       </div>
     </section>
+
+    <!-- Connected Inline View: Game Hub (e.g. Valorant Hub) -->
+    <section id="hubView" class="hub-page" hidden>
+      <div class="container">
+        <div class="view-top-bar">
+          <div>
+            <span class="page-eyebrow" id="hubEyebrow">The Arena</span>
+            <h1 id="hubTitle" class="page-title">Valorant <span>Hub</span></h1>
+            <p id="hubSubtitle" class="page-subtitle">Matches, teams and rankings for Valorant.</p>
+          </div>
+          <div class="top-bar-actions">
+            <button type="button" id="backToCategoriesBtn" class="btn-back">&larr; Back to Game Categories</button>
+          </div>
+        </div>
+
+        <!-- Hub Tabs: Matches | Teams | Rankings -->
+        <div class="hub-tabs" role="tablist" aria-label="Hub sections">
+          <button type="button" class="hub-tab is-active" role="tab" data-tab="matches" aria-selected="true">Matches</button>
+          <button type="button" class="hub-tab" role="tab" data-tab="teams" aria-selected="false">Teams</button>
+          <button type="button" class="hub-tab" role="tab" data-tab="rankings" aria-selected="false">Rankings</button>
+        </div>
+
+        <!-- Tab: Matches -->
+        <div id="tabMatches" class="hub-tab-panel">
+          <div class="hub-table-card">
+            <table class="hub-table" id="hubMatchesTable">
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Teams</th>
+                  <th scope="col">Score</th>
+                  <th scope="col">Winner</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="hubMatchesBody"></tbody>
+            </table>
+          </div>
+          <div class="hub-footer-cta">
+            <a href="match-results.html" class="btn-primary-pill">See All Match Results</a>
+          </div>
+        </div>
+
+        <!-- Tab: Teams -->
+        <div id="tabTeams" class="hub-tab-panel" hidden>
+          <div class="hub-table-card">
+            <table class="hub-table" id="hubTeamsTable">
+              <thead>
+                <tr>
+                  <th scope="col">Team</th>
+                  <th scope="col">Captain</th>
+                  <th scope="col">Record</th>
+                </tr>
+              </thead>
+              <tbody id="hubTeamsBody"></tbody>
+            </table>
+          </div>
+          <div class="hub-footer-cta">
+            <a href="teams.html" class="btn-primary-pill">View All Teams</a>
+          </div>
+        </div>
+
+        <!-- Tab: Rankings -->
+        <div id="tabRankings" class="hub-tab-panel" hidden>
+          <div id="hubRankingsContent"></div>
+          <div class="hub-footer-cta">
+            <a id="hubLeaderboardLink" href="leaderboard.html" class="btn-primary-pill">Full Leaderboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -105,6 +178,10 @@
         <span>&copy; 2026 Redline Esports</span>
         <span class="footer-sep">|</span>
         <span>FAST NUCES</span>
+        <span class="footer-sep">|</span>
+        <a href="contact.html">Contact us</a>
+        <span class="footer-sep">|</span>
+        <a href="about.html">About us</a>
       </div>
 
       <div class="social-row" aria-label="Social Media">
@@ -158,6 +235,7 @@
 
   <script src="../js/main.js"></script>
   <script src="../js/games-data.js"></script>
+  <script src="../js/matches-data.js"></script>
   <script src="../js/game-categories.js"></script>
 </body>
 </html>
