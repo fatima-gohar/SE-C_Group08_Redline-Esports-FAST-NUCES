@@ -28,15 +28,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (matchId) {
       const match = MATCHES.find((m) => String(m.id) === matchId);
       if (match) {
-        // Update back button text if coming from hub
-        if (from === "valorant-hub" && backToResultsBtn) {
+        // Update back button text if coming from Game Hub
+        if ((from === "game-categories" || from === "valorant-hub") && backToResultsBtn) {
           backToResultsBtn.textContent = `\u2190 Back to ${match.game} Hub`;
           backToResultsBtn.addEventListener("click", () => {
-            const hubUrl =
-              match.game === "Valorant"
-                ? "valorant-hub.html"
-                : `valorant-hub.html?game=${encodeURIComponent(match.game)}`;
-            window.location.href = hubUrl;
+            window.location.href = `game-categories.html?game=${encodeURIComponent(match.game)}`;
           }, { once: true });
         }
         renderTable();
