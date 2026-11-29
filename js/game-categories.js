@@ -14,11 +14,11 @@ document.addEventListener("DOMContentLoaded", () => {
   const hubTitle = document.getElementById("hubTitle");
   const hubSubtitle = document.getElementById("hubSubtitle");
   const hubLeaderboardLink = document.getElementById("hubLeaderboardLink");
+  const hubRankingsTabLink = document.getElementById("hubRankingsTabLink");
   const tabs = document.querySelectorAll(".hub-tab[data-tab]");
   const panels = {
     matches: document.getElementById("tabMatches"),
     teams: document.getElementById("tabTeams"),
-    rankings: document.getElementById("tabRankings"),
   };
 
   function showTab(tabId) {
@@ -128,10 +128,12 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hubLeaderboardLink) {
       hubLeaderboardLink.href = `leaderboard.html?game=${encodeURIComponent(category.id)}`;
     }
+    if (hubRankingsTabLink) {
+      hubRankingsTabLink.href = `leaderboard.html?game=${encodeURIComponent(category.id)}`;
+    }
 
     renderHubMatches(category);
     renderHubTeams(category);
-    renderHubRankings(category);
     showTab("matches");
 
     categoriesView.hidden = true;
