@@ -140,6 +140,32 @@ const DEFAULT_INDUCTEES = [
     quote: "Every drop is a chance to rewrite the leaderboard.",
     avatar: "../images/hof-taha-siddiqui.jpg",
   },
+  {
+    id: "hamza-tariq",
+    name: "Hamza Tariq",
+    title: "Clutch King",
+    university: "COMSATS",
+    game: "COD",
+    category: "Clutch King",
+    year: 2026,
+    stats: { kills: 512, wins: 40, mvpAwards: 4, championships: 2 },
+    bio: "Aggressive Call of Duty Search & Destroy specialist famous for solo defuse clutches in Islamabad qualifiers.",
+    quote: "Win the first gunfight and the whole lane opens up.",
+    avatar: "../images/hof-hamza-tariq.jpg",
+  },
+  {
+    id: "rayyan-ahmed",
+    name: "Rayyan Ahmed",
+    title: "Best Player",
+    university: "LUMS",
+    game: "Fortnite",
+    category: "Best Player",
+    year: 2026,
+    stats: { kills: 468, wins: 45, mvpAwards: 3, championships: 2 },
+    bio: "Consistent Fortnite box-fight tactician who topped three consecutive Redline Victory Cup endgames.",
+    quote: "High ground is earned with smart builds, not wasted mats.",
+    avatar: "../images/hof-rayyan-ahmed.jpg",
+  },
 ];
 
 // VIVA: change here — seeded community nominees awaiting votes
@@ -174,7 +200,7 @@ const DEFAULT_NOMINEES = [
     category: "IGL",
     year: 2026,
     stats: { kills: 310, wins: 34, mvpAwards: 2, championships: 1 },
-    bio: "Led NUST Eagles to four straight top-three finishes in Erangel finals.",
+    bio: "Led NUST Titans to four straight top-three finishes in Erangel finals.",
     votes: 5,
   },
   {

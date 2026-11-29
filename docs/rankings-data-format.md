@@ -37,7 +37,9 @@ Stored as a JSON array of university objects:
     "baselinePoints": {
       "Valorant": 920,
       "BGMI": 780,
-      "CS2": 744
+      "CS2": 744,
+      "COD": 650,
+      "Fortnite": 620
     }
   }
 ]
@@ -48,7 +50,7 @@ Stored as a JSON array of university objects:
 - `name`: Non-empty unique string (case-insensitive uniqueness enforced).
 - `shortCode`: Non-empty unique short code (e.g. `"NUCES"`, `"LUMS"`).
 - `city`: Non-empty city name string.
-- `baselinePoints`: Object containing non-negative finite numbers for `"Valorant"`, `"BGMI"`, and `"CS2"`.
+- `baselinePoints`: Object containing non-negative finite numbers for `"Valorant"`, `"BGMI"`, `"CS2"`, `"COD"`, and `"Fortnite"`.
 
 ---
 
@@ -73,7 +75,7 @@ Stored as a JSON array of match record objects:
 ### Field Validation Rules
 - `id`: Non-empty unique string identifier.
 - `date`: ISO date string `"YYYY-MM-DD"`, not in the future.
-- `game`: One of `"Valorant"`, `"BGMI"`, `"CS2"`.
+- `game`: One of `"Valorant"`, `"BGMI"`, `"CS2"`, `"COD"`, `"Fortnite"`.
 - `universityA`: University `id` referencing an entry in `redline_universities`.
 - `universityB`: University `id` referencing an entry in `redline_universities` (`universityA !== universityB`).
 - `result`: One of `"A"`, `"B"`, `"draw"`.
@@ -83,10 +85,10 @@ Stored as a JSON array of match record objects:
 
 ## 4. Points & Tie-Breaker Rules (`calculateStandings`)
 
-For a selected `gameFilter` (`"All"`, `"Valorant"`, `"BGMI"`, or `"CS2"`):
+For a selected `gameFilter` (`"All"`, `"Valorant"`, `"BGMI"`, `"CS2"`, `"COD"`, or `"Fortnite"`):
 
 1. **Baseline Points:**
-   - If `"All"`: `Valorant + BGMI + CS2` baseline points.
+   - If `"All"`: `Valorant + BGMI + CS2 + COD + Fortnite` baseline points.
    - Otherwise: `baselinePoints[gameFilter]`.
 2. **Match Points (per valid record where both `universityA` and `universityB` exist):**
    - Win: `+3` points (`+50` bonus if `isTournamentFinal === true`)

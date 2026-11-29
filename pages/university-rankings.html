@@ -89,6 +89,8 @@
             <button type="button" class="btn btn-redline-outline btn-sm game-filter-btn" data-game="Valorant">Valorant</button>
             <button type="button" class="btn btn-redline-outline btn-sm game-filter-btn" data-game="BGMI">BGMI</button>
             <button type="button" class="btn btn-redline-outline btn-sm game-filter-btn" data-game="CS2">CS2</button>
+            <button type="button" class="btn btn-redline-outline btn-sm game-filter-btn" data-game="COD">COD</button>
+            <button type="button" class="btn btn-redline-outline btn-sm game-filter-btn" data-game="Fortnite">Fortnite</button>
           </div>
         </div>
         <div class="col-12 col-md-5 col-lg-3">
@@ -207,6 +209,8 @@
                   <option value="Valorant">Valorant</option>
                   <option value="BGMI">BGMI</option>
                   <option value="CS2">CS2</option>
+                  <option value="COD">COD</option>
+                  <option value="Fortnite">Fortnite</option>
                 </select>
                 <div id="matchGameError" class="invalid-feedback-custom" aria-live="polite"></div>
               </div>
@@ -252,12 +256,12 @@
             <div class="row g-3">
               <div class="col-sm-8">
                 <label for="uniName" class="form-label small">University Name *</label>
-                <input type="text" id="uniName" class="form-control rl-input" placeholder="e.g. Bahria University" required />
+                <input type="text" id="uniName" class="form-control rl-input" placeholder="e.g. Habib University" required />
                 <div id="uniNameError" class="invalid-feedback-custom" aria-live="polite"></div>
               </div>
               <div class="col-sm-4">
                 <label for="uniShortCode" class="form-label small">Short Code *</label>
-                <input type="text" id="uniShortCode" class="form-control rl-input" placeholder="e.g. BAHRIA" maxlength="14" required />
+                <input type="text" id="uniShortCode" class="form-control rl-input" placeholder="e.g. HABIB" maxlength="14" required />
                 <div id="uniShortCodeError" class="invalid-feedback-custom" aria-live="polite"></div>
               </div>
               <div class="col-12">
@@ -265,17 +269,25 @@
                 <input type="text" id="uniCity" class="form-control rl-input" placeholder="e.g. Islamabad" required />
                 <div id="uniCityError" class="invalid-feedback-custom" aria-live="polite"></div>
               </div>
-              <div class="col-4">
+              <div class="col-6 col-sm-4">
                 <label for="uniBaseVal" class="form-label small">Valorant Base</label>
                 <input type="number" id="uniBaseVal" class="form-control rl-input" min="0" value="300" required />
               </div>
-              <div class="col-4">
+              <div class="col-6 col-sm-4">
                 <label for="uniBaseBgmi" class="form-label small">BGMI Base</label>
                 <input type="number" id="uniBaseBgmi" class="form-control rl-input" min="0" value="300" required />
               </div>
-              <div class="col-4">
+              <div class="col-6 col-sm-4">
                 <label for="uniBaseCs2" class="form-label small">CS2 Base</label>
                 <input type="number" id="uniBaseCs2" class="form-control rl-input" min="0" value="300" required />
+              </div>
+              <div class="col-6 col-sm-4">
+                <label for="uniBaseCod" class="form-label small">COD Base</label>
+                <input type="number" id="uniBaseCod" class="form-control rl-input" min="0" value="300" required />
+              </div>
+              <div class="col-6 col-sm-4">
+                <label for="uniBaseFortnite" class="form-label small">Fortnite Base</label>
+                <input type="number" id="uniBaseFortnite" class="form-control rl-input" min="0" value="300" required />
               </div>
             </div>
             <div id="uniBaseError" class="invalid-feedback-custom" aria-live="polite"></div>

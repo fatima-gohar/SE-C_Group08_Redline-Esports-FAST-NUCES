@@ -2,7 +2,7 @@
 
 /*
  * SHARED LOCALSTORAGE CONTRACT (Page 10 <-> Match Results & other pages)
- * - "redline_universities": Array of { id, name, shortCode, city, baselinePoints: { Valorant, BGMI, CS2 } }
+ * - "redline_universities": Array of { id, name, shortCode, city, baselinePoints: { Valorant, BGMI, CS2, COD, Fortnite } }
  * - "redline_match_records": Array of { id, date, game, universityA, universityB, result: "A"|"B"|"draw", isTournamentFinal }
  * - Derived standings (points, wins, losses, draws, winRate, rank, rankMovement) are NEVER stored;
  *   they are always computed dynamically by calculateStandings().
@@ -24,19 +24,21 @@ const POINTS_RULES = {
   TOURNAMENT_FINAL_WIN_BONUS: 50,
 };
 
-const VALID_GAMES = ["Valorant", "BGMI", "CS2"];
+const VALID_GAMES = ["Valorant", "BGMI", "CS2", "COD", "Fortnite"];
 
 // VIVA: change here — default seed universities (totals are NEVER stored)
 const DEFAULT_UNIVERSITIES = [
-  { id: "nuces", name: "FAST-NUCES Islamabad", shortCode: "NUCES", city: "Islamabad", baselinePoints: { Valorant: 920, BGMI: 780, CS2: 744 } },
-  { id: "fast", name: "FAST-NUCES Lahore", shortCode: "FAST", city: "Lahore", baselinePoints: { Valorant: 760, BGMI: 790, CS2: 694 } },
-  { id: "lums", name: "Lahore University of Management Sciences", shortCode: "LUMS", city: "Lahore", baselinePoints: { Valorant: 720, BGMI: 660, CS2: 714 } },
-  { id: "comsats", name: "COMSATS University Islamabad", shortCode: "COMSATS", city: "Islamabad", baselinePoints: { Valorant: 680, BGMI: 640, CS2: 620 } },
-  { id: "nust", name: "National University of Sciences & Technology", shortCode: "NUST", city: "Islamabad", baselinePoints: { Valorant: 640, BGMI: 615, CS2: 610 } },
-  { id: "giki", name: "Ghulam Ishaq Khan Institute", shortCode: "GIKI", city: "Topi", baselinePoints: { Valorant: 590, BGMI: 580, CS2: 579 } },
-  { id: "iba", name: "Institute of Business Administration", shortCode: "IBA", city: "Karachi", baselinePoints: { Valorant: 560, BGMI: 540, CS2: 529 } },
-  { id: "uet", name: "University of Engineering & Technology", shortCode: "UET", city: "Lahore", baselinePoints: { Valorant: 510, BGMI: 505, CS2: 495 } },
-  { id: "air", name: "Air University", shortCode: "Air University", city: "Islamabad", baselinePoints: { Valorant: 480, BGMI: 460, CS2: 450 } },
+  { id: "nuces", name: "FAST-NUCES Islamabad", shortCode: "NUCES", city: "Islamabad", baselinePoints: { Valorant: 920, BGMI: 780, CS2: 744, COD: 650, Fortnite: 620 } },
+  { id: "fast", name: "FAST-NUCES Lahore", shortCode: "FAST", city: "Lahore", baselinePoints: { Valorant: 760, BGMI: 790, CS2: 694, COD: 610, Fortnite: 590 } },
+  { id: "lums", name: "Lahore University of Management Sciences", shortCode: "LUMS", city: "Lahore", baselinePoints: { Valorant: 720, BGMI: 660, CS2: 714, COD: 570, Fortnite: 560 } },
+  { id: "comsats", name: "COMSATS University Islamabad", shortCode: "COMSATS", city: "Islamabad", baselinePoints: { Valorant: 680, BGMI: 640, CS2: 620, COD: 540, Fortnite: 525 } },
+  { id: "nust", name: "National University of Sciences & Technology", shortCode: "NUST", city: "Islamabad", baselinePoints: { Valorant: 640, BGMI: 615, CS2: 610, COD: 515, Fortnite: 505 } },
+  { id: "giki", name: "Ghulam Ishaq Khan Institute", shortCode: "GIKI", city: "Topi", baselinePoints: { Valorant: 590, BGMI: 580, CS2: 579, COD: 485, Fortnite: 470 } },
+  { id: "iba", name: "Institute of Business Administration", shortCode: "IBA", city: "Karachi", baselinePoints: { Valorant: 560, BGMI: 540, CS2: 529, COD: 450, Fortnite: 440 } },
+  { id: "uet", name: "University of Engineering & Technology", shortCode: "UET", city: "Lahore", baselinePoints: { Valorant: 510, BGMI: 505, CS2: 495, COD: 420, Fortnite: 410 } },
+  { id: "air", name: "Air University (AIR Hawks)", shortCode: "Air University", city: "Islamabad", baselinePoints: { Valorant: 480, BGMI: 460, CS2: 450, COD: 390, Fortnite: 380 } },
+  { id: "bahria", name: "Bahria University (Bahria Knights)", shortCode: "Bahria", city: "Islamabad", baselinePoints: { Valorant: 455, BGMI: 440, CS2: 430, COD: 375, Fortnite: 365 } },
+  { id: "ned", name: "NED University (NED Cobraas)", shortCode: "NED", city: "Karachi", baselinePoints: { Valorant: 430, BGMI: 420, CS2: 410, COD: 360, Fortnite: 350 } },
 ];
 
 // VIVA: change here — default seed match records
@@ -48,6 +50,8 @@ const DEFAULT_MATCH_RECORDS = [
   { id: "m-105", date: "2026-11-22", game: "CS2", universityA: "nuces", universityB: "fast", result: "A", isTournamentFinal: true },
   { id: "m-106", date: "2026-11-24", game: "BGMI", universityA: "fast", universityB: "uet", result: "A", isTournamentFinal: true },
   { id: "m-107", date: "2026-11-26", game: "Valorant", universityA: "lums", universityB: "air", result: "A", isTournamentFinal: false },
+  { id: "m-108", date: "2026-11-27", game: "COD", universityA: "nuces", universityB: "comsats", result: "A", isTournamentFinal: false },
+  { id: "m-109", date: "2026-11-28", game: "Fortnite", universityA: "fast", universityB: "giki", result: "A", isTournamentFinal: false },
 ];
 
 const DEFAULT_PREFS = {
@@ -497,7 +501,7 @@ function openUniversityModal(uniId) {
     </div>
     <p class="small mb-3" style="color: var(--rl-text-muted);">
       <strong>City:</strong> ${escapeHtml(uni.city)} &nbsp;|&nbsp;
-      <strong>Baseline Breakdown:</strong> Valorant ${uni.baselinePoints.Valorant}, BGMI ${uni.baselinePoints.BGMI}, CS2 ${uni.baselinePoints.CS2} &nbsp;|&nbsp;
+      <strong>Baseline Breakdown:</strong> Valorant ${uni.baselinePoints.Valorant}, BGMI ${uni.baselinePoints.BGMI}, CS2 ${uni.baselinePoints.CS2}, COD ${uni.baselinePoints.COD}, Fortnite ${uni.baselinePoints.Fortnite} &nbsp;|&nbsp;
       <strong>Tournament Final Wins:</strong> ${uni.finalWins}
     </p>
     <h3 class="h6 text-uppercase mb-2">Recent Matches (${escapeHtml(appState.prefs.gameFilter)})</h3>
@@ -740,8 +744,10 @@ function validateAddUniversityForm() {
   const valEl = document.getElementById("uniBaseVal");
   const bgmiEl = document.getElementById("uniBaseBgmi");
   const cs2El = document.getElementById("uniBaseCs2");
+  const codEl = document.getElementById("uniBaseCod");
+  const fortniteEl = document.getElementById("uniBaseFortnite");
   const submitBtn = document.getElementById("submitUniBtn");
-  if (!nameEl || !codeEl || !cityEl || !valEl || !bgmiEl || !cs2El || !submitBtn) return false;
+  if (!nameEl || !codeEl || !cityEl || !valEl || !bgmiEl || !cs2El || !codEl || !fortniteEl || !submitBtn) return false;
 
   const name = nameEl.value.trim();
   const code = codeEl.value.trim();
@@ -764,7 +770,7 @@ function validateAddUniversityForm() {
     errors.city = "City is required.";
   }
 
-  const bases = [Number(valEl.value), Number(bgmiEl.value), Number(cs2El.value)];
+  const bases = [Number(valEl.value), Number(bgmiEl.value), Number(cs2El.value), Number(codEl.value), Number(fortniteEl.value)];
   if (bases.some((n) => !Number.isFinite(n) || n < 0)) {
     errors.base = "Baseline points must be 0 or higher.";
   }
@@ -846,6 +852,8 @@ function handleAddUniversitySubmit(e) {
       Valorant: Math.max(0, Number(document.getElementById("uniBaseVal").value) || 0),
       BGMI: Math.max(0, Number(document.getElementById("uniBaseBgmi").value) || 0),
       CS2: Math.max(0, Number(document.getElementById("uniBaseCs2").value) || 0),
+      COD: Math.max(0, Number(document.getElementById("uniBaseCod").value) || 0),
+      Fortnite: Math.max(0, Number(document.getElementById("uniBaseFortnite").value) || 0),
     },
   };
 
@@ -861,6 +869,8 @@ function handleAddUniversitySubmit(e) {
   document.getElementById("uniBaseVal").value = "300";
   document.getElementById("uniBaseBgmi").value = "300";
   document.getElementById("uniBaseCs2").value = "300";
+  document.getElementById("uniBaseCod").value = "300";
+  document.getElementById("uniBaseFortnite").value = "300";
   validateAddUniversityForm();
   showRankingsToast(`${shortCode} added to University Rankings!`);
 }
@@ -995,7 +1005,7 @@ function bindExtendedEvents() {
   const uniForm = document.getElementById("addUniversityForm");
   if (uniForm) {
     uniForm.addEventListener("submit", handleAddUniversitySubmit);
-    ["uniName", "uniShortCode", "uniCity", "uniBaseVal", "uniBaseBgmi", "uniBaseCs2"].forEach((id) => {
+    ["uniName", "uniShortCode", "uniCity", "uniBaseVal", "uniBaseBgmi", "uniBaseCs2", "uniBaseCod", "uniBaseFortnite"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) el.addEventListener("input", validateAddUniversityForm);
     });
