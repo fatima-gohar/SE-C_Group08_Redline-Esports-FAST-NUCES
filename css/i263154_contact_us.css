@@ -578,11 +578,7 @@ header {
   }
 
   .navlinks {
-    gap: 14px;
-  }
-
-  .navlinks a {
-    font-size: 11px;
+    display: none;
   }
 
   .brand {
@@ -620,10 +616,6 @@ header {
   .brand small {
     font-size: 8px;
     letter-spacing: 1.8px;
-  }
-
-  .navlinks {
-    display: none;
   }
 
   .all-pages-menu {
