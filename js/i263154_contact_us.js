@@ -1,40 +1,12 @@
 /* ==========================================================================
    REDLINE ESPORTS | FAST NUCES - Contact Us JavaScript
    Simple, readable vanilla JS for:
-   1. 3-Bar All-Pages Menu Toggle (Top-Right Corner)
-   2. Contact Form Validation & Email Delivery via FormSubmit
+   Contact Form Validation & Email Delivery via FormSubmit
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
   // ------------------------------------------------------------------------
-  // 1. 3-Bar All-Pages Menu Toggle (Top-Right Corner)
-  // ------------------------------------------------------------------------
-  const menuBtn = document.getElementById("menuBtn");
-  const allPagesMenu = document.getElementById("allPagesMenu");
-
-  if (menuBtn && allPagesMenu) {
-    menuBtn.addEventListener("click", function (event) {
-      event.stopPropagation();
-      allPagesMenu.classList.toggle("open");
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener("click", function (event) {
-      if (!allPagesMenu.contains(event.target) && event.target !== menuBtn) {
-        allPagesMenu.classList.remove("open");
-      }
-    });
-
-    // Close menu on Escape key
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        allPagesMenu.classList.remove("open");
-      }
-    });
-  }
-
-  // ------------------------------------------------------------------------
-  // 2. Contact Us Form Validation & Email Submission (FormSubmit)
+  // Contact Us Form Validation & Email Submission (FormSubmit)
   // ------------------------------------------------------------------------
   const contactForm = document.getElementById("contactForm");
   const formNotice = document.getElementById("formNotice");

@@ -50,7 +50,7 @@
         <a href="register.html">Team Registration</a>
         <a href="players.html">Player Profiles</a>
         <a href="schedule.html">Match Schedule</a>
-        <a href="match-results.html" class="active" aria-current="page">Match Results</a>
+        <a href="match-results.html" class="active">Match Results</a>
         <a href="game-categories.html">Game Categories</a>
         <a href="leaderboard.html">Leaderboard</a>
         <a href="university-rankings.html">University Rankings</a>
@@ -58,7 +58,7 @@
         <a href="gaming-news.html">Gaming News</a>
         <a href="i263154_media_gallery.html">Media Gallery</a>
         <a href="i263154_contact_us.html">Contact Us</a>
-        <a href="about-us.html">About Us</a>
+        <a href="i263154_about_us.html">About Us</a>
       </div>
     </div>
   </header>
@@ -189,43 +189,10 @@
     </div>
   </footer>
 
-  <!-- Join Redline Modal -->
-  <div id="joinModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="joinModalTitle" hidden>
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="joinModalTitle" class="modal-title">Join <span>Redline</span></h2>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">&times;</button>
-      </div>
-      <form id="joinForm" class="modal-form">
-        <div class="form-group">
-          <label for="joinName">Player or Team Name</label>
-          <input type="text" id="joinName" required placeholder="e.g. Nuces Raptors" />
-        </div>
-        <div class="form-group">
-          <label for="joinEmail">University Email</label>
-          <input type="email" id="joinEmail" required placeholder="i263121@isb.nu.edu.pk" />
-        </div>
-        <div class="form-group">
-          <label for="joinGame">Primary Game</label>
-          <select id="joinGame" required>
-            <option value="Valorant">Valorant</option>
-            <option value="COD">COD</option>
-            <option value="Fortnite">Fortnite</option>
-            <option value="BGMI">BGMI</option>
-            <option value="CS2">CS2</option>
-          </select>
-        </div>
-        <button type="submit" class="btn-join">Submit Registration</button>
-      </form>
-      <p id="joinFeedback" class="modal-feedback" hidden></p>
-    </div>
-  </div>
-
   <!-- Bootstrap 5 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Shared Header & Page Logic -->
   <script src="../js/header.js"></script>
-  <script src="../js/main.js"></script>
   <script src="../js/matches-data.js"></script>
   <script src="../js/match-results.js"></script>
 </body>

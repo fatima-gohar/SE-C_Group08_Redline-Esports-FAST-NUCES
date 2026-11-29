@@ -225,14 +225,4 @@ button:focus-visible {
     .btn-redline-outline {
         width: 100%;
     }
-
-    .site-footer .d-flex {
-        flex-direction: column !important;
-        text-align: center;
-    }
-
-    .social-link {
-        min-width: 44px;
-        min-height: 44px;
-    }
 }
