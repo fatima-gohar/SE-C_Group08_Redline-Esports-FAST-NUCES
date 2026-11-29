@@ -1,40 +1,12 @@
 /* ==========================================================================
    REDLINE ESPORTS | FAST NUCES - About Us JavaScript
    Simple, readable vanilla JS for:
-   1. 3-Bar All-Pages Menu Toggle (Top-Right Corner)
-   2. Stats Counter Animation (numbers count up when section enters view)
+   Stats Counter Animation (numbers count up when section enters view)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
   // ------------------------------------------------------------------------
-  // 1. 3-Bar All-Pages Menu Toggle (Top-Right Corner)
-  // ------------------------------------------------------------------------
-  const menuBtn = document.getElementById("menuBtn");
-  const allPagesMenu = document.getElementById("allPagesMenu");
-
-  if (menuBtn && allPagesMenu) {
-    menuBtn.addEventListener("click", function (event) {
-      event.stopPropagation();
-      allPagesMenu.classList.toggle("open");
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener("click", function (event) {
-      if (!allPagesMenu.contains(event.target) && event.target !== menuBtn) {
-        allPagesMenu.classList.remove("open");
-      }
-    });
-
-    // Close menu on Escape key
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        allPagesMenu.classList.remove("open");
-      }
-    });
-  }
-
-  // ------------------------------------------------------------------------
-  // 2. Stats Counter Animation (counts up when the stats bar scrolls into view)
+  // Stats Counter Animation (counts up when the stats bar scrolls into view)
   // ------------------------------------------------------------------------
   const statNums = document.querySelectorAll(".stat-num[data-target]");
 
