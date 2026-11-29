@@ -12,70 +12,124 @@ function createTeamIcon(tag) {
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
 }
 
-// FAST NUCES esports teams list.
+// University esports teams list (14 teams across the 5 allowed games).
 const TEAMS = [
     {
-        id: "fast-falcons",
-        name: "FAST Falcons",
-        game: "Valorant",
-        icon: createTeamIcon("FF"),
-        wins: 18
+        id: "nust-titans",
+        name: "NUST Titans",
+        game: "Fortnite",
+        icon: createTeamIcon("NT"),
+        wins: 19
     },
     {
-        id: "nuces-phantoms",
-        name: "NUCES Phantoms",
-        game: "CS2",
-        icon: createTeamIcon("NP"),
+        id: "comsats-wolves",
+        name: "COMSATS Wolves",
+        game: "Fortnite",
+        icon: createTeamIcon("CW"),
+        wins: 16
+    },
+    {
+        id: "ned-cobras",
+        name: "NED Cobras",
+        game: "BGMI",
+        icon: createTeamIcon("NC"),
         wins: 15
     },
     {
-        id: "redline-apex",
-        name: "Redline Apex",
-        game: "Rocket League",
-        icon: createTeamIcon("RA"),
+        id: "air-hawks",
+        name: "AIR Hawks",
+        game: "BGMI",
+        icon: createTeamIcon("AH"),
         wins: 14
     },
     {
-        id: "margalla-vipers",
-        name: "Margalla Vipers",
-        game: "PUBG Mobile",
-        icon: createTeamIcon("MV"),
+        id: "lums-strikers",
+        name: "LUMS Strikers",
+        game: "Valorant",
+        icon: createTeamIcon("LS"),
+        wins: 21
+    },
+    {
+        id: "giki-phantoms",
+        name: "GIKI Phantoms",
+        game: "Valorant",
+        icon: createTeamIcon("GP"),
+        wins: 17
+    },
+    {
+        id: "nuces-raptors",
+        name: "NUCES Raptors",
+        game: "CS2",
+        icon: createTeamIcon("NR"),
+        wins: 20
+    },
+    {
+        id: "iba-falcons",
+        name: "IBA Falcons",
+        game: "COD",
+        icon: createTeamIcon("IF"),
+        wins: 13
+    },
+    {
+        id: "uet-blazers",
+        name: "UET Blazers",
+        game: "COD",
+        icon: createTeamIcon("UB"),
         wins: 12
     },
     {
-        id: "shaheen-strikers",
-        name: "Shaheen Strikers",
-        game: "FIFA",
-        icon: createTeamIcon("SS"),
+        id: "bahria-knights",
+        name: "Bahria Knights",
+        game: "BGMI",
+        icon: createTeamIcon("BK"),
         wins: 11
     },
     {
-        id: "islamabad-specters",
-        name: "Islamabad Specters",
-        game: "Tekken 8",
-        icon: createTeamIcon("IS"),
+        id: "fast-legends",
+        name: "Fast Legends",
+        game: "Valorant",
+        icon: createTeamIcon("FL"),
+        wins: 22
+    },
+    {
+        id: "campus-dragons",
+        name: "Campus Dragons",
+        game: "COD",
+        icon: createTeamIcon("CD"),
         wins: 10
     },
     {
-        id: "binary-blitz",
-        name: "Binary Blitz",
-        game: "League of Legends",
-        icon: createTeamIcon("BB"),
-        wins: 9
+        id: "redline-stars",
+        name: "Redline Stars",
+        game: "COD",
+        icon: createTeamIcon("RS"),
+        wins: 18
     },
     {
-        id: "campus-titans",
-        name: "Campus Titans",
-        game: "Overwatch 2",
-        icon: createTeamIcon("CT"),
-        wins: 8
+        id: "fast-phoenix",
+        name: "FAST Phoenix",
+        game: "Valorant",
+        icon: createTeamIcon("FP"),
+        wins: 24
     }
 ];
 
 let showAllTeams = false;
 let teamModalInstance = null;
 
-// Create a clickable team card column with an icon image, dashed divider, and team name.
+// Return the CSS modifier class for one of the 5 allowed game badges.
+function getGameBadgeClass(gameName) {
+    const classMap = {
+        "Valorant": "game-valorant",
+        "CS2": "game-cs2",
+        "COD": "game-cod",
+        "Fortnite": "game-fortnite",
+        "BGMI": "game-bgmi"
+    };
+    return classMap[gameName] || "game-valorant";
+}
+
+// Create a clickable team card column with an icon image, dashed divider, team name, and game badge.
 function createTeamCard(team) {
     const col = document.createElement("div");
     col.className = "col-12 col-md-4";
@@ -98,9 +152,14 @@ function createTeamCard(team) {
     nameEl.className = "team-name";
     nameEl.textContent = team.name;
 
+    const gameBadgeEl = document.createElement("span");
+    gameBadgeEl.className = "game-badge " + getGameBadgeClass(team.game);
+    gameBadgeEl.textContent = team.game;
+
     cardBtn.appendChild(iconImg);
     cardBtn.appendChild(divider);
     cardBtn.appendChild(nameEl);
+    cardBtn.appendChild(gameBadgeEl);
 
     cardBtn.addEventListener("click", function () {
         openTeamModal(team);
