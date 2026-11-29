@@ -213,8 +213,8 @@ function createTournamentCard(tournament, registeredIds) {
     const card = document.createElement("article");
     card.className = "tournament-card";
 
-    const topRow = document.createElement("div");
-    topRow.className = "tournament-card-top";
+    const mainRow = document.createElement("div");
+    mainRow.className = "tournament-card-main";
 
     const iconEl = document.createElement("span");
     iconEl.className = "tournament-icon";
@@ -226,12 +226,15 @@ function createTournamentCard(tournament, registeredIds) {
     badgeEl.className = "days-badge" + (status.isClosed ? " status-closed" : "");
     badgeEl.textContent = status.badgeText;
 
-    topRow.appendChild(iconEl);
-    topRow.appendChild(badgeEl);
+    const contentEl = document.createElement("div");
+    contentEl.className = "tournament-card-content";
 
     const titleEl = document.createElement("h2");
     titleEl.className = "tournament-name";
     titleEl.textContent = tournament.name;
+
+    const detailsEl = document.createElement("div");
+    detailsEl.className = "tournament-details";
 
     const gameBadgeEl = document.createElement("span");
     gameBadgeEl.className = "game-badge " + getGameBadgeClass(tournament.game);
@@ -244,6 +247,17 @@ function createTournamentCard(tournament, registeredIds) {
     const spotsEl = document.createElement("p");
     spotsEl.className = "tournament-spots" + (status.isFull ? " is-full" : "");
     spotsEl.textContent = "Spots: " + status.spotsText;
+
+    detailsEl.appendChild(gameBadgeEl);
+    detailsEl.appendChild(dateEl);
+    detailsEl.appendChild(spotsEl);
+
+    contentEl.appendChild(titleEl);
+    contentEl.appendChild(detailsEl);
+
+    mainRow.appendChild(iconEl);
+    mainRow.appendChild(badgeEl);
+    mainRow.appendChild(contentEl);
 
     const actionsEl = document.createElement("div");
     actionsEl.className = "tournament-actions";
@@ -262,11 +276,7 @@ function createTournamentCard(tournament, registeredIds) {
 
     actionsEl.appendChild(btn);
 
-    card.appendChild(topRow);
-    card.appendChild(titleEl);
-    card.appendChild(gameBadgeEl);
-    card.appendChild(dateEl);
-    card.appendChild(spotsEl);
+    card.appendChild(mainRow);
     card.appendChild(actionsEl);
 
     col.appendChild(card);
