@@ -1,0 +1,456 @@
+/* =========================================================
+   Redline Esports — Media Gallery Page Styles
+   Visual System: #090a0f background, #ed2638 accents
+   ========================================================= */
+
+:root {
+  --rl-bg: #090a0f;
+  --rl-surface: #11131c;
+  --rl-surface-elevated: #171a26;
+  --rl-border: rgba(255, 255, 255, 0.1);
+  --rl-accent: #ed2638;
+  --rl-accent-hover: #ff3649;
+  --rl-text: #ffffff;
+  --rl-muted: #9ca3af;
+}
+
+body.gallery-page {
+  background-color: var(--rl-bg);
+  color: var(--rl-text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Header & Footer fallback styling (compatible with shared css/style.css) */
+.gallery-page .site-header {
+  background-color: rgba(9, 10, 15, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rl-border);
+}
+
+.gallery-page .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: var(--rl-accent);
+  color: var(--rl-text);
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  border-radius: 6px;
+}
+
+.gallery-page .brand-title {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--rl-text);
+}
+
+.gallery-page .brand-subtitle {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--rl-accent);
+  letter-spacing: 0.06em;
+}
+
+.gallery-page .navbar-nav .nav-link {
+  color: var(--rl-muted);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.gallery-page .navbar-nav .nav-link:hover,
+.gallery-page .navbar-nav .nav-link.active {
+  color: var(--rl-text);
+}
+
+.gallery-page .redline-dropdown {
+  background-color: var(--rl-surface-elevated);
+  border: 1px solid var(--rl-border);
+}
+
+.gallery-page .redline-dropdown .dropdown-item.active,
+.gallery-page .redline-dropdown .dropdown-item:active {
+  background-color: var(--rl-accent);
+  color: var(--rl-text);
+}
+
+.gallery-page .navbar-menu-btn::after {
+  display: none;
+}
+
+.gallery-page .text-redline {
+  color: var(--rl-accent) !important;
+}
+
+/* Shared Typography & Buttons */
+.section-eyebrow {
+  display: inline-block;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rl-accent);
+  margin-bottom: 0.55rem;
+}
+
+.btn-redline {
+  background-color: var(--rl-accent);
+  border: 1px solid var(--rl-accent);
+  color: var(--rl-text);
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.68rem 1.5rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-redline:hover,
+.btn-redline:focus-visible {
+  background-color: var(--rl-accent-hover);
+  border-color: var(--rl-accent-hover);
+  color: var(--rl-text);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(237, 38, 56, 0.35);
+}
+
+/* Hero Section */
+.gallery-hero {
+  position: relative;
+  padding: 5.25rem 0 4rem;
+  border-bottom: 1px solid var(--rl-border);
+  overflow: hidden;
+}
+
+.gallery-hero-glow {
+  position: absolute;
+  inset: -40% auto auto 50%;
+  width: 680px;
+  height: 420px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(237, 38, 56, 0.22) 0%, rgba(9, 10, 15, 0) 70%);
+  pointer-events: none;
+}
+
+.gallery-hero-title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.85rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rl-text);
+  margin-bottom: 1rem;
+}
+
+.gallery-hero-lead {
+  max-width: 680px;
+  color: var(--rl-muted);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+/* Gallery Section & Filter Chips */
+.gallery-section {
+  padding: 4rem 0 4.5rem;
+}
+
+.filter-chip {
+  background-color: var(--rl-surface);
+  border: 1px solid var(--rl-border);
+  color: var(--rl-muted);
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.35rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--rl-accent);
+  color: var(--rl-text);
+  transform: translateY(-1px);
+}
+
+.filter-chip.active {
+  background-color: var(--rl-accent);
+  border-color: var(--rl-accent);
+  color: var(--rl-text);
+  box-shadow: 0 6px 18px rgba(237, 38, 56, 0.3);
+}
+
+/* Responsive Gallery Grid: 3 cols desktop, 2 cols tablet, 1 col mobile */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-card {
+  background-color: var(--rl-surface);
+  border: 1px solid var(--rl-border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gallery-card:hover,
+.gallery-card:focus-visible {
+  border-color: var(--rl-accent);
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  outline: none;
+}
+
+.gallery-thumb {
+  position: relative;
+  height: 230px;
+  overflow: hidden;
+  background-color: #050609;
+}
+
+.gallery-thumb img,
+.gallery-thumb video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.gallery-card:hover .gallery-thumb img,
+.gallery-card:hover .gallery-thumb video {
+  transform: scale(1.06);
+}
+
+.media-badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  display: inline-block;
+  padding: 0.22rem 0.62rem;
+  background-color: rgba(9, 10, 15, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--rl-text);
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  border-radius: 4px;
+}
+
+.media-badge-video {
+  background-color: var(--rl-accent);
+  border-color: var(--rl-accent);
+}
+
+.play-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: rgba(237, 38, 56, 0.92);
+  color: var(--rl-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.gallery-card:hover .play-badge {
+  transform: translate(-50%, -50%) scale(1.08);
+  background-color: var(--rl-accent-hover);
+}
+
+.gallery-card-body {
+  padding: 1.25rem 1.35rem;
+  flex: 1;
+}
+
+.gallery-card-title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--rl-text);
+  margin-bottom: 0.4rem;
+}
+
+.gallery-card-desc {
+  color: var(--rl-muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Lightbox Modal */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  background-color: rgba(5, 6, 10, 0.9);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.lightbox-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 920px;
+  background-color: var(--rl-surface);
+  border: 1px solid var(--rl-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background-color: rgba(9, 10, 15, 0.85);
+  color: var(--rl-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-close:focus-visible {
+  background-color: var(--rl-accent);
+  border-color: var(--rl-accent);
+  outline: none;
+}
+
+.lightbox-media-wrap {
+  background-color: #050609;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 68vh;
+}
+
+.lightbox-media {
+  width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-caption {
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--rl-border);
+}
+
+.lightbox-caption .media-badge {
+  position: static;
+}
+
+.lightbox-title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--rl-text);
+  margin-bottom: 0.35rem;
+}
+
+.lightbox-desc {
+  color: var(--rl-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Footer fallback styling */
+.gallery-page .site-footer {
+  background-color: #06070b;
+  border-top: 1px solid var(--rl-border);
+  padding: 2.5rem 0 1.75rem;
+}
+
+.gallery-page .footer-brand {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--rl-text);
+  margin-bottom: 0.35rem;
+}
+
+.gallery-page .footer-note,
+.gallery-page .footer-bottom {
+  color: var(--rl-muted);
+  font-size: 0.9rem;
+}
+
+.gallery-page .footer-links .nav-link {
+  color: var(--rl-muted);
+  font-size: 0.92rem;
+}
+
+.gallery-page .footer-links .nav-link:hover,
+.gallery-page .footer-links .nav-link.active {
+  color: var(--rl-text);
+}
+
+.gallery-page .footer-divider {
+  border-color: var(--rl-border);
+  margin: 1.5rem 0 1rem;
+}
+
+/* Tablet & Phone Breakpoints */
+@media (max-width: 991.98px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .gallery-hero {
+    padding: 4rem 0 3rem;
+  }
+
+  .gallery-section {
+    padding: 3rem 0;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lightbox-overlay {
+    padding: 0.75rem;
+  }
+
+  .lightbox-caption {
+    padding: 1rem;
+  }
+}

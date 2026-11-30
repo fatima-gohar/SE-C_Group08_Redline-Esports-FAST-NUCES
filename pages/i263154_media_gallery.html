@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Gallery | REDLINE ESPORTS</title>
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Shared & Page Stylesheets -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/i263154_medai_gallery_css.css">
+</head>
+<body class="gallery-page">
+
+  <!-- Site Header -->
+  <header class="site-header sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">RL</span>
+          <span class="brand-text">
+            <span class="brand-title">REDLINE ESPORTS</span>
+            <span class="brand-subtitle">/ FAST NUCES</span>
+          </span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <a href="i263154_contact_us.html" class="btn btn-redline btn-sm d-none d-sm-inline-flex">JOIN REDLINE</a>
+
+          <!-- Hamburger All-Pages Dropdown -->
+          <div class="dropdown">
+            <button
+              class="btn btn-outline-light btn-sm navbar-menu-btn dropdown-toggle"
+              type="button"
+              id="allPagesDropdown"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-label="All pages menu"
+            >
+              <i class="bi bi-list fs-5" aria-hidden="true"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark redline-dropdown" aria-labelledby="allPagesDropdown">
+              <li><h6 class="dropdown-header">ALL PAGES</h6></li>
+              <li><a class="dropdown-item" href="../index.html">Home</a></li>
+              <li><a class="dropdown-item" href="i263154_about_us.html">About Us</a></li>
+              <li><a class="dropdown-item active" href="i263154_media_gallery.html" aria-current="page">Media Gallery</a></li>
+              <li><a class="dropdown-item" href="i263154_contact_us.html">Contact Us</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item text-redline fw-semibold" href="i263154_contact_us.html">Join Redline</a></li>
+            </ul>
+          </div>
+
+          <button
+            class="navbar-toggler d-lg-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbarNav"
+            aria-controls="mainNavbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse order-lg-2" id="mainNavbarNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item">
+              <a class="nav-link" href="../index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="i263154_about_us.html">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="i263154_media_gallery.html" aria-current="page">Media Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="i263154_contact_us.html">Contact Us</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="gallery-hero">
+      <div class="gallery-hero-glow" aria-hidden="true"></div>
+      <div class="container position-relative">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-8">
+            <span class="section-eyebrow">REDLINE IN ACTION</span>
+            <h1 class="gallery-hero-title">MEDIA GALLERY</h1>
+            <p class="gallery-hero-lead mx-auto">
+              Relive clutch LAN rounds, championship trophy lifts, packed campus arenas, and crowd reactions
+              from Redline Esports tournaments at FAST NUCES Islamabad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Controls & Grid -->
+    <section class="gallery-section">
+      <div class="container">
+        <!-- Filter Chips -->
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" role="group" aria-label="Filter media gallery">
+          <button type="button" class="filter-chip active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-filter="photo" aria-pressed="false">Photos</button>
+          <button type="button" class="filter-chip" data-filter="video" aria-pressed="false">Videos</button>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- 1. Photo -->
+          <article
+            class="gallery-card"
+            tabindex="0"
+            role="button"
+            data-type="photo"
+            data-src="../images/i263154_media_gallery_images_used/esports-team.jpg"
+            data-title="FAST NUCES Starting Five"
+            data-description="Redline Esports collegiate squad locking in strategy before the upper-bracket semifinal."
+          >
+            <div class="gallery-thumb">
+              <img src="../images/i263154_media_gallery_images_used/esports-team.jpg" alt="FAST NUCES Starting Five esports team">
+              <span class="media-badge">PHOTO</span>
+            </div>
+            <div class="gallery-card-body">
+              <h2 class="gallery-card-title">FAST NUCES Starting Five</h2>
+              <p class="gallery-card-desc">Collegiate squad locking in strategy before the upper-bracket semifinal.</p>
+            </div>
+          </article>
+
+          <!-- 2. Photo -->
+          <article
+            class="gallery-card"
+            tabindex="0"
+            role="button"
+            data-type="photo"
+            data-src="../images/i263154_media_gallery_images_used/champions-trophy.jpg"
+            data-title="Redline Grand Finals Trophy"
+            data-description="The championship silverware awaiting the winners of the inter-university LAN finals."
+          >
+            <div class="gallery-thumb">
+              <img src="../images/i263154_media_gallery_images_used/champions-trophy.jpg" alt="Redline Grand Finals Trophy">
+              <span class="media-badge">PHOTO</span>
+            </div>
+            <div class="gallery-card-body">
+              <h2 class="gallery-card-title">Redline Grand Finals Trophy</h2>
+              <p class="gallery-card-desc">Championship silverware awaiting the winners of the inter-university LAN finals.</p>
+            </div>
+          </article>
+
+          <!-- 3. Photo -->
+          <article
+            class="gallery-card"
+            tabindex="0"
+            role="button"
+            data-type="photo"
+            data-src="../images/i263154_media_gallery_images_used/campus-championship.jpg"
+            data-title="Campus Championship Opening"
+            data-description="Teams and spectators gathering inside the FAST Islamabad auditorium for opening day."
+          >
+            <div class="gallery-thumb">
+              <img src="../images/i263154_media_gallery_images_used/campus-championship.jpg" alt="Campus Championship Opening">
+              <span class="media-badge">PHOTO</span>
+            </div>
+            <div class="gallery-card-body">
+              <h2 class="gallery-card-title">Campus Championship Opening</h2>
+              <p class="gallery-card-desc">Teams and spectators gathering inside the FAST auditorium for opening day.</p>
+            </div>
+          </article>
+
+          <!-- 4. Photo -->
+          <article
+            class="gallery-card"
+            tabindex="0"
+            role="button"
+            data-type="photo"
+            data-src="../images/i263154_media_gallery_images_used/gaming-mouse.jpg"
+            data-title="Precision Tournament Gear"
+            data-description="High-DPI peripherals calibrated for zero-latency LAN bracket play."
+          >
+            <div class="gallery-thumb">
+              <img src="../images/i263154_media_gallery_images_used/gaming-mouse.jpg" alt="Precision Tournament Gear gaming mouse">
+              <span class="media-badge">PHOTO</span>
+            </div>
+            <div class="gallery-card-body">
+              <h2 class="gallery-card-title">Precision Tournament Gear</h2>
+              <p class="gallery-card-desc">High-DPI peripherals calibrated for zero-latency LAN bracket play.</p>
+            </div>
+          </article>
+
+          <!-- 5. Video -->
+          <article
+            class="gallery-card"
+            tabindex="0"
+            role="button"
+            data-type="video"
+            data-src="../images/i263154_media_gallery_images_used/Esports_tournament_crowd_erupts_f84a760e.mp4"
+            data-title="Tournament Crowd Erupts"
+            data-description="Live arena reaction as the match-point clutch seals the Redline championship."
+          >
+            <div class="gallery-thumb">
+              <video
+                class="gallery-video-preview"
+                src="../images/i263154_media_gallery_images_used/Esports_tournament_crowd_erupts_f84a760e.mp4"
+                poster="../images/i263154_media_gallery_images_used/stage-match.jpg"
+                muted
+                playsinline
+                preload="metadata"
+              ></video>
+              <span class="media-badge media-badge-video">VIDEO</span>
+              <span class="play-badge" aria-hidden="true">
+                <i class="bi bi-play-fill"></i>
+              </span>
+            </div>
+            <div class="gallery-card-body">
+              <h2 class="gallery-card-title">Tournament Crowd Erupts</h2>
+              <p class="gallery-card-desc">Live arena reaction as the match-point clutch seals the Redline championship.</p>
+            </div>
+          </article>
+
+          <!-- 6. Photo -->
+          <article
+            class="gallery-card"
+            tabindex="0"
+            role="button"
+            data-type="photo"
+            data-src="../images/i263154_media_gallery_images_used/gaming-setup.jpg"
+            data-title="Main Stage Player Stations"
+            data-description="Custom-configured competition rigs lined up for back-to-back best-of-three series."
+          >
+            <div class="gallery-thumb">
+              <img src="../images/i263154_media_gallery_images_used/gaming-setup.jpg" alt="Main Stage Player Stations gaming setup">
+              <span class="media-badge">PHOTO</span>
+            </div>
+            <div class="gallery-card-body">
+              <h2 class="gallery-card-title">Main Stage Player Stations</h2>
+              <p class="gallery-card-desc">Custom-configured competition rigs lined up for back-to-back best-of-three series.</p>
+            </div>
+          </article>
+
+          <!-- 7. Photo -->
+          <article
+            class="gallery-card"
+            tabindex="0"
+            role="button"
+            data-type="photo"
+            data-src="../images/i263154_media_gallery_images_used/media-hall.jpg"
+            data-title="Broadcast &amp; Media Hall"
+            data-description="Production desk managing live stream overlays, replays, and caster audio feeds."
+          >
+            <div class="gallery-thumb">
+              <img src="../images/i263154_media_gallery_images_used/media-hall.jpg" alt="Broadcast and Media Hall">
+              <span class="media-badge">PHOTO</span>
+            </div>
+            <div class="gallery-card-body">
+              <h2 class="gallery-card-title">Broadcast &amp; Media Hall</h2>
+              <p class="gallery-card-desc">Production desk managing live stream overlays, replays, and caster audio feeds.</p>
+            </div>
+          </article>
+
+          <!-- 8. Photo -->
+          <article
+            class="gallery-card"
+            tabindex="0"
+            role="button"
+            data-type="photo"
+            data-src="../images/i263154_media_gallery_images_used/stage-match.jpg"
+            data-title="Grand Finals Stage Match"
+            data-description="Head-to-head stage showdown under the Redline spotlight."
+          >
+            <div class="gallery-thumb">
+              <img src="../images/i263154_media_gallery_images_used/stage-match.jpg" alt="Grand Finals Stage Match">
+              <span class="media-badge">PHOTO</span>
+            </div>
+            <div class="gallery-card-body">
+              <h2 class="gallery-card-title">Grand Finals Stage Match</h2>
+              <p class="gallery-card-desc">Head-to-head stage showdown under the Redline spotlight.</p>
+            </div>
+          </article>
+
+          <!-- 9. Photo -->
+          <article
+            class="gallery-card"
+            tabindex="0"
+            role="button"
+            data-type="photo"
+            data-src="../images/i263154_media_gallery_images_used/redline-arena.jpg"
+            data-title="Redline Arena Lights"
+            data-description="Full arena setup illuminated in signature Redline crimson before kickoff."
+          >
+            <div class="gallery-thumb">
+              <img src="../images/i263154_media_gallery_images_used/redline-arena.jpg" alt="Redline Arena Lights">
+              <span class="media-badge">PHOTO</span>
+            </div>
+            <div class="gallery-card-body">
+              <h2 class="gallery-card-title">Redline Arena Lights</h2>
+              <p class="gallery-card-desc">Full arena setup illuminated in signature Redline crimson before kickoff.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Load More Button -->
+        <div class="text-center mt-5">
+          <button type="button" id="loadMoreBtn" class="btn btn-redline btn-lg">Load More</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div
+    class="lightbox-overlay d-none"
+    id="galleryLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+  >
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" id="lightboxCloseBtn" aria-label="Close lightbox">
+        <i class="bi bi-x-lg" aria-hidden="true"></i>
+      </button>
+
+      <div class="lightbox-media-wrap">
+        <img id="lightboxImage" class="lightbox-media d-none" src="" alt="">
+        <video id="lightboxVideo" class="lightbox-media d-none" controls playsinline></video>
+      </div>
+
+      <div class="lightbox-caption">
+        <span class="media-badge mb-2" id="lightboxTypeBadge">PHOTO</span>
+        <h3 class="lightbox-title" id="lightboxTitle"></h3>
+        <p class="lightbox-desc mb-0" id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row gy-4 align-items-center justify-content-between">
+        <div class="col-md-5">
+          <div class="footer-brand">REDLINE ESPORTS <span class="text-redline">/ FAST NUCES</span></div>
+          <p class="footer-note mb-0">
+            Student-run university esports portal at FAST NUCES Islamabad.
+          </p>
+        </div>
+        <div class="col-md-7">
+          <ul class="nav justify-content-md-end gap-3 footer-links">
+            <li class="nav-item"><a class="nav-link px-0" href="../index.html">Home</a></li>
+            <li class="nav-item"><a class="nav-link px-0" href="i263154_about_us.html">About Us</a></li>
+            <li class="nav-item"><a class="nav-link px-0 active" href="i263154_media_gallery.html">Media Gallery</a></li>
+            <li class="nav-item"><a class="nav-link px-0" href="i263154_contact_us.html">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 footer-bottom">
+        <span>&copy; 2026 Redline Esports &mdash; FAST NUCES Islamabad.</span>
+        <span>Built by Group 08</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Shared Header & Page Scripts -->
+  <script src="../js/header.js"></script>
+  <script src="../js/i263154_media_gallery.js"></script>
+</body>
+</html>
