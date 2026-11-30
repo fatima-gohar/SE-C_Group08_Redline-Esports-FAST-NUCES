@@ -1,55 +1,89 @@
-/* ==========================================================================
-   REDLINE ESPORTS | FAST NUCES - About Us JavaScript
-   Simple, readable vanilla JS for:
-   Stats Counter Animation (numbers count up when section enters view)
-   ========================================================================== */
+(function () {
+  "use strict";
 
-document.addEventListener("DOMContentLoaded", function () {
-  // ------------------------------------------------------------------------
-  // Stats Counter Animation (counts up when the stats bar scrolls into view)
-  // ------------------------------------------------------------------------
-  const statNums = document.querySelectorAll(".stat-num[data-target]");
+  document.addEventListener("DOMContentLoaded", function () {
+    var statsSection = document.getElementById("about-stats");
+    if (!statsSection) {
+      return;
+    }
 
-  if (statNums.length === 0) return;
+    var statElements = statsSection.querySelectorAll(".stat-number[data-target]");
+    if (!statElements.length) {
+      return;
+    }
 
-  function countUp(element) {
-    const target = parseInt(element.getAttribute("data-target"), 10);
-    const suffix = element.getAttribute("data-suffix") || "";
-    const duration = 1600; // ms
-    const steps = 60;
-    const stepValue = target / steps;
-    let current = 0;
-    let count = 0;
+    var hasAnimated = false;
+    var prefersReducedMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const timer = setInterval(function () {
-      count++;
-      current = Math.min(Math.round(stepValue * count), target);
-      element.textContent = current + suffix;
+    function formatStatValue(value, suffix) {
+      return String(value) + (suffix || "");
+    }
 
-      if (count >= steps) {
-        clearInterval(timer);
-        element.textContent = target + suffix;
+    function animateStat(el) {
+      var target = parseInt(el.getAttribute("data-target"), 10);
+      var suffix = el.getAttribute("data-suffix") || "";
+
+      if (isNaN(target)) {
+        return;
       }
-    }, duration / steps);
-  }
 
-  // Use IntersectionObserver so the counter only plays once when visible
-  const observer = new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          statNums.forEach(function (el) {
-            countUp(el);
-          });
-          observer.disconnect();
+      if (prefersReducedMotion) {
+        el.textContent = formatStatValue(target, suffix);
+        return;
+      }
+
+      var duration = 1200;
+      var startTime = null;
+
+      function step(timestamp) {
+        if (startTime === null) {
+          startTime = timestamp;
         }
-      });
-    },
-    { threshold: 0.3 }
-  );
+        var progress = Math.min((timestamp - startTime) / duration, 1);
+        var eased = 1 - Math.pow(1 - progress, 3);
+        var current = Math.round(target * eased);
 
-  const statsBar = document.querySelector(".stats-bar");
-  if (statsBar) {
-    observer.observe(statsBar);
-  }
-});
+        el.textContent = formatStatValue(current, suffix);
+
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          el.textContent = formatStatValue(target, suffix);
+        }
+      }
+
+      window.requestAnimationFrame(step);
+    }
+
+    function triggerStatsAnimation() {
+      if (hasAnimated) {
+        return;
+      }
+      hasAnimated = true;
+
+      statElements.forEach(function (el) {
+        animateStat(el);
+      });
+    }
+
+    if ("IntersectionObserver" in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              triggerStatsAnimation();
+              observer.disconnect();
+            }
+          });
+        },
+        { threshold: 0.25 }
+      );
+
+      observer.observe(statsSection);
+    } else {
+      triggerStatsAnimation();
+    }
+  });
+})();

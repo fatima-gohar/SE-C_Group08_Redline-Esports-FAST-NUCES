@@ -1,90 +1,119 @@
-/* ==========================================================================
-   REDLINE ESPORTS | FAST NUCES - Contact Us JavaScript
-   Simple, readable vanilla JS for:
-   Contact Form Validation & Email Delivery via FormSubmit
-   ========================================================================== */
+(function () {
+  "use strict";
 
-document.addEventListener("DOMContentLoaded", function () {
-  // ------------------------------------------------------------------------
-  // Contact Us Form Validation & Email Submission (FormSubmit)
-  // ------------------------------------------------------------------------
-  const contactForm = document.getElementById("contactForm");
-  const formNotice = document.getElementById("formNotice");
-  const formEndpoint = "https://formsubmit.co/ajax/sudaisk721@gmail.com";
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("contactForm");
+    if (!form) {
+      return;
+    }
 
-  if (contactForm && formNotice) {
-    contactForm.addEventListener("submit", async function (event) {
-      event.preventDefault();
+    var nameInput = document.getElementById("fullName");
+    var emailInput = document.getElementById("emailAddress");
+    var subjectSelect = document.getElementById("subjectSelect");
+    var messageBox = document.getElementById("messageBox");
+    var hiddenSubject = document.getElementById("hiddenSubject");
+    var submitBtn = document.getElementById("submitBtn");
+    var statusNotice = document.getElementById("formStatusNotice");
 
-      const nameInput = document.getElementById("contactName");
-      const emailInput = document.getElementById("contactEmail");
-      const subjectInput = document.getElementById("contactSubject");
-      const messageInput = document.getElementById("contactMessage");
-      const submitBtn = contactForm.querySelector('button[type="submit"]');
+    var isSubmitting = false;
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-      const name = nameInput ? nameInput.value.trim() : "";
-      const email = emailInput ? emailInput.value.trim() : "";
-      const subject = subjectInput ? subjectInput.value.trim() : "";
-      const message = messageInput ? messageInput.value.trim() : "";
+    function setFieldState(field, isValid) {
+      if (!field) {
+        return;
+      }
+      field.classList.remove("is-valid", "is-invalid");
+      field.classList.add(isValid ? "is-valid" : "is-invalid");
+    }
 
-      if (name === "" || email === "" || message === "") {
-        formNotice.textContent = "Please fill in your name, email, and message before sending.";
-        formNotice.className = "notice show error";
+    function showStatusNotice(message, type) {
+      if (!statusNotice) {
+        return;
+      }
+      statusNotice.textContent = message;
+      statusNotice.classList.remove("d-none", "is-success", "is-error");
+      statusNotice.classList.add(type === "success" ? "is-success" : "is-error");
+    }
+
+    function validateName() {
+      var value = nameInput ? nameInput.value.trim() : "";
+      var valid = value.length >= 2;
+      setFieldState(nameInput, valid);
+      return valid;
+    }
+
+    function validateEmail() {
+      var value = emailInput ? emailInput.value.trim() : "";
+      var valid = emailPattern.test(value);
+      setFieldState(emailInput, valid);
+      return valid;
+    }
+
+    function validateSubject() {
+      var value = subjectSelect ? subjectSelect.value.trim() : "";
+      var valid = value.length > 0;
+      setFieldState(subjectSelect, valid);
+      if (valid && hiddenSubject) {
+        hiddenSubject.value = "Redline Esports Contact: " + value;
+      }
+      return valid;
+    }
+
+    function validateMessage() {
+      var value = messageBox ? messageBox.value.trim() : "";
+      var valid = value.length >= 10;
+      setFieldState(messageBox, valid);
+      return valid;
+    }
+
+    if (nameInput) {
+      nameInput.addEventListener("input", validateName);
+    }
+    if (emailInput) {
+      emailInput.addEventListener("input", validateEmail);
+    }
+    if (subjectSelect) {
+      subjectSelect.addEventListener("change", validateSubject);
+    }
+    if (messageBox) {
+      messageBox.addEventListener("input", validateMessage);
+    }
+
+    form.addEventListener("submit", function (event) {
+      if (isSubmitting) {
+        event.preventDefault();
         return;
       }
 
-      if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
-        formNotice.textContent = "Please enter a valid email address.";
-        formNotice.className = "notice show error";
+      var isNameValid = validateName();
+      var isEmailValid = validateEmail();
+      var isSubjectValid = validateSubject();
+      var isMessageValid = validateMessage();
+
+      if (!isNameValid || !isEmailValid || !isSubjectValid || !isMessageValid) {
+        event.preventDefault();
+        showStatusNotice(
+          "Please fix the highlighted fields before submitting your message.",
+          "error"
+        );
+
+        var firstInvalid = form.querySelector(".is-invalid");
+        if (firstInvalid) {
+          firstInvalid.focus();
+        }
         return;
       }
 
-      // Show sending state on button
-      const originalBtnText = submitBtn ? submitBtn.innerHTML : "";
+      isSubmitting = true;
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = "Sending...";
+        submitBtn.textContent = "Sending Message...";
       }
 
-      try {
-        const response = await fetch(formEndpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json"
-          },
-          body: JSON.stringify({
-            name: name,
-            email: email,
-            subject: subject || "General Inquiry",
-            message: message,
-            _subject: "Redline Esports Contact: " + (subject || "New Message"),
-            _template: "table"
-          })
-        });
-
-        const result = await response.json();
-
-        if (response.ok && (result.success === "true" || result.success === true)) {
-          formNotice.textContent =
-            "Message sent! Thanks, " + name + " — our Redline Esports team will get back to you soon.";
-          formNotice.className = "notice show";
-          contactForm.reset();
-        } else {
-          formNotice.textContent =
-            result.message || "Could not send message right now. Please try again shortly.";
-          formNotice.className = "notice show error";
-        }
-      } catch (error) {
-        formNotice.textContent =
-          "Could not reach the mail service. Please open this page from a live server (such as GitHub Pages or localhost) and try again.";
-        formNotice.className = "notice show error";
-      } finally {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalBtnText;
-        }
-      }
+      showStatusNotice(
+        "Your message passed validation and is being sent to Redline Esports.",
+        "success"
+      );
     });
-  }
-});
+  });
+})();
