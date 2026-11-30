@@ -190,7 +190,7 @@ function renderLeaderboardTable(entries) {
 // ============================================================
 // STATS STRIP
 // ============================================================
-function renderStats(entries) {
+function renderStats(entries, game) {
     const strip = document.getElementById("lbStatsStrip");
     if (!strip) return;
 
@@ -215,9 +215,10 @@ function renderStats(entries) {
         return;
     }
 
-    const totalMatches = entries.reduce((s, e) => s + (e.wins || 0) + (e.losses || 0), 0) / 2;
+    const totalMatches = Math.round(entries.reduce((s, e) => s + (e.wins || 0) + (e.losses || 0), 0) / 2);
     const totalPoints = entries.reduce((s, e) => s + (e.points || 0), 0);
     const topTeam = entries[0] ? entries[0].team : "—";
+    const label = game === "All" ? "All Games" : game;
 
     strip.innerHTML = `
         <div class="lb-stat-card">
@@ -225,7 +226,7 @@ function renderStats(entries) {
             <span class="lb-stat-label">Teams Competing</span>
         </div>
         <div class="lb-stat-card">
-            <span class="lb-stat-value">${Math.round(totalMatches)}</span>
+            <span class="lb-stat-value">${totalMatches}</span>
             <span class="lb-stat-label">Matches Played</span>
         </div>
         <div class="lb-stat-card">
@@ -236,6 +237,18 @@ function renderStats(entries) {
             <span class="lb-stat-value" style="font-size:0.95rem;">${topTeam}</span>
             <span class="lb-stat-label">Current Leader</span>
         </div>`;
+
+    // Update page subtitle
+    const subtitleEl = document.getElementById("lbPageSubtitle");
+    if (subtitleEl) {
+        subtitleEl.textContent = `Top performers this season — ${label}.`;
+    }
+
+    // Update trophy sidebar top-team name
+    const topTeamEl = document.getElementById("lbTopTeamName");
+    if (topTeamEl) {
+        topTeamEl.textContent = topTeam;
+    }
 }
 
 // ============================================================
@@ -259,13 +272,7 @@ function renderLeaderboard(game) {
 
     renderPodium(ranked);
     renderLeaderboardTable(ranked);
-    renderStats(ranked);
-
-    // Update Trophy sidebar top team
-    const topTeamNameEl = document.getElementById("lbTopTeamName");
-    if (topTeamNameEl) {
-        topTeamNameEl.textContent = ranked.length > 0 ? ranked[0].team : "—";
-    }
+    renderStats(ranked, validGame);
 }
 
 function setActiveFilterBtn(clickedBtn) {

@@ -404,6 +404,12 @@ main {
     gap: 1rem;
 }
 
+@media (max-width: 620px) {
+    .results-page {
+        padding-top: 2rem;
+    }
+}
+
 .details-art-card {
     position: relative;
     border-radius: 14px;
