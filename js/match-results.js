@@ -8,11 +8,11 @@
    ========================================================================== */
 
 const GAME_ARTWORK = {
-    Valorant: { image: "../images/game-valorant.jpg", fallback: "../images/matches/valorant-match.jpg" },
-    BGMI:     { image: "../images/game-bgmi.jpg",     fallback: "../images/matches/bgmi-match.jpg" },
-    CS2:      { image: "../images/game-cs2.jpg",      fallback: "../images/matches/cs2-match.jpg" },
-    COD:      { image: "../images/game-cod.jpg",      fallback: "../images/matches/cs2-match.jpg" },
-    Fortnite: { image: "../images/game-fortnite.jpg", fallback: "../images/matches/bgmi-match.jpg" }
+    Valorant: { image: "../images/i263121/game-valorant.jpg", fallback: "../images/matches/valorant-match.jpg" },
+    BGMI:     { image: "../images/i263121/game-bgmi.jpg",     fallback: "../images/matches/bgmi-match.jpg" },
+    CS2:      { image: "../images/i263121/game-cs2.jpg",      fallback: "../images/matches/cs2-match.jpg" },
+    COD:      { image: "../images/i263121/game-cod.jpg",      fallback: "../images/matches/cs2-match.jpg" },
+    Fortnite: { image: "../images/i263121/game-fortnite.jpg", fallback: "../images/matches/bgmi-match.jpg" }
 };
 
 // All completed match results - official 14 teams, all 5 games
