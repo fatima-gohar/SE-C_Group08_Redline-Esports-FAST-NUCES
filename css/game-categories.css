@@ -673,7 +673,7 @@ main {
     color: #ffd700;
 }
 
-.trophy-card-panel {
+.hub-trophy-panel {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);
     border-radius: 12px;
@@ -685,7 +685,7 @@ main {
     gap: 0.7rem;
 }
 
-.trophy-card-panel img {
+.hub-trophy-panel img {
     width: 140px;
     height: 140px;
     object-fit: cover;
@@ -693,7 +693,7 @@ main {
     border: 1px solid var(--border-color);
 }
 
-.trophy-card-lbl {
+.hub-trophy-label {
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -701,7 +701,7 @@ main {
     color: var(--text-muted);
 }
 
-.trophy-card-title {
+.hub-trophy-heading {
     font-size: 1rem;
     font-weight: 900;
     color: #ffd700;
