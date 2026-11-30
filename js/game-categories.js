@@ -404,7 +404,7 @@ function buildRankingsContent(gameName, rankings, trophyHeading) {
     trophy.setAttribute("aria-label", `${gameName} Trophy`);
 
     const img = document.createElement("img");
-    img.src = "../images/trophy.jpg";
+    img.src = "../images/i263121/trophy.jpg";
     img.alt = "Redline Esports Championship Trophy";
 
     const lbl = document.createElement("span");
