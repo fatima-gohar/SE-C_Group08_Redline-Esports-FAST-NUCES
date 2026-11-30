@@ -24,7 +24,7 @@ body.gallery-page {
 .gallery-page .container,
 .gallery-page .nav,
 .gallery-page .wrap {
-  max-width: 1500px;
+  max-width: 1240px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 24px;
@@ -56,7 +56,7 @@ body.gallery-page {
 }
 
 .gallery-page .nav {
-  max-width: 1500px;
+  max-width: 1240px;
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
@@ -311,9 +311,9 @@ body.gallery-page {
 }
 
 /* Hero Section */
-.gallery-hero {
+.gallery-hero.pageHero {
   position: relative;
-  padding: 96px 0 80px;
+  padding: 60px 0 56px;
   border-bottom: 1px solid #292d3b;
   overflow: hidden;
   text-align: left;
