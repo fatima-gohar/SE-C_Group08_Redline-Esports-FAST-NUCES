@@ -643,10 +643,103 @@ main {
 }
 
 .hub-table tbody td {
-    padding: 0.85rem 1rem;
-    font-size: 0.9rem;
-    color: var(--text-white);
-    vertical-align: middle;
+  padding: 1.1rem 0.9rem;
+  font-size: 0.94rem;
+  color: var(--text-light);
+}
+
+.btn-row-action {
+  display: inline-block;
+  padding: 0.45rem 0.95rem;
+  background-color: transparent;
+  border: 1px solid var(--red);
+  border-radius: var(--radius-sm);
+  color: var(--white);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.btn-row-action:hover,
+.btn-row-action:focus-visible {
+  background-color: var(--red);
+}
+
+.hub-footer-cta {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.leaderboard-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.35rem;
+}
+
+.team-name-cell {
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* State 4 / Rankings Layout (Table + Trophy Panel)
+   -------------------------------------------------------------------------- */
+
+.leaderboard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1.15fr);
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.leaderboard-layout--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.trophy-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  min-height: 500px;
+  transition: border-color var(--transition);
+}
+
+.trophy-card:hover {
+  border-color: var(--red);
+}
+
+.trophy-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.trophy-caption {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(to top, rgba(10, 12, 18, 0.92), transparent);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-align: center;
 }
 
 .rank-badge {
@@ -673,16 +766,25 @@ main {
     color: #ffd700;
 }
 
-.hub-trophy-panel {
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 1.35rem 1rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.7rem;
+/* Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 920px) {
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .leaderboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .trophy-card {
+    width: min(460px, 100%);
+    margin-inline: auto;
+    min-height: 440px;
+    max-height: 540px;
+    aspect-ratio: 3 / 4;
+  }
 }
 
 .hub-trophy-panel img {
@@ -784,10 +886,16 @@ main {
     border-bottom: 1px solid var(--border-color);
 }
 
-.details-team-name {
-    font-size: clamp(1.15rem, 2.5vw, 1.5rem);
-    font-weight: 900;
-    color: var(--text-white);
+  .filter-pill {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.78rem;
+  }
+
+  .trophy-card {
+    width: 100%;
+    min-height: 380px;
+    max-height: 480px;
+  }
 }
 
 .details-meta-list {
