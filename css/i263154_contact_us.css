@@ -1,0 +1,485 @@
+/* =========================================================
+   Redline Esports — Contact Us Page Styles
+   Visual System: #090a0f background, #ed2638 accents
+   ========================================================= */
+
+:root {
+  --rl-bg: #090a0f;
+  --rl-surface: #11131c;
+  --rl-surface-elevated: #171a26;
+  --rl-border: rgba(255, 255, 255, 0.1);
+  --rl-accent: #ed2638;
+  --rl-accent-hover: #ff3649;
+  --rl-text: #ffffff;
+  --rl-muted: #9ca3af;
+}
+
+body.contact-page {
+  background-color: var(--rl-bg);
+  color: var(--rl-text);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Header & Footer fallback styling (compatible with shared css/style.css) */
+.contact-page .site-header {
+  background-color: rgba(9, 10, 15, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rl-border);
+}
+
+.contact-page .brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: var(--rl-accent);
+  color: var(--rl-text);
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+  border-radius: 6px;
+}
+
+.contact-page .brand-title {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--rl-text);
+}
+
+.contact-page .brand-subtitle {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--rl-accent);
+  letter-spacing: 0.06em;
+}
+
+.contact-page .navbar-nav .nav-link {
+  color: var(--rl-muted);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.contact-page .navbar-nav .nav-link:hover,
+.contact-page .navbar-nav .nav-link.active {
+  color: var(--rl-text);
+}
+
+.contact-page .redline-dropdown {
+  background-color: var(--rl-surface-elevated);
+  border: 1px solid var(--rl-border);
+}
+
+.contact-page .redline-dropdown .dropdown-item.active,
+.contact-page .redline-dropdown .dropdown-item:active {
+  background-color: var(--rl-accent);
+  color: var(--rl-text);
+}
+
+.contact-page .navbar-menu-btn::after {
+  display: none;
+}
+
+.contact-page .text-redline {
+  color: var(--rl-accent) !important;
+}
+
+/* Shared Typography & Buttons */
+.section-eyebrow {
+  display: inline-block;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rl-accent);
+  margin-bottom: 0.55rem;
+}
+
+.section-heading,
+.panel-heading {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rl-text);
+}
+
+.section-heading {
+  font-size: clamp(1.85rem, 3.5vw, 2.7rem);
+  margin-bottom: 1rem;
+}
+
+.panel-heading {
+  font-size: 1.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.panel-subtext {
+  color: var(--rl-muted);
+  font-size: 0.96rem;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.btn-redline {
+  background-color: var(--rl-accent);
+  border: 1px solid var(--rl-accent);
+  color: var(--rl-text);
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.4rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-redline:hover,
+.btn-redline:focus-visible {
+  background-color: var(--rl-accent-hover);
+  border-color: var(--rl-accent-hover);
+  color: var(--rl-text);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(237, 38, 56, 0.35);
+}
+
+.btn-redline:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Hero Section with Campus Image Overlay */
+.contact-hero {
+  position: relative;
+  padding: 5.5rem 0 4.5rem;
+  border-bottom: 1px solid var(--rl-border);
+  overflow: hidden;
+}
+
+.contact-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/i263154_contact_us_image/contact-us-campus.jpg");
+  background-size: cover;
+  background-position: center;
+  opacity: 0.32;
+}
+
+.contact-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 10, 15, 0.72) 0%, rgba(9, 10, 15, 0.96) 100%);
+}
+
+.contact-hero-title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: clamp(2.35rem, 5vw, 3.85rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rl-text);
+  margin-bottom: 1rem;
+}
+
+.contact-hero-lead {
+  max-width: 690px;
+  color: var(--rl-muted);
+  font-size: 1.06rem;
+  line-height: 1.75;
+}
+
+/* Main Contact Section & Panels */
+.contact-section {
+  padding: 4.5rem 0;
+}
+
+.contact-panel {
+  background-color: var(--rl-surface);
+  border: 1px solid var(--rl-border);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.contact-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 0.9rem 1rem;
+  background-color: var(--rl-bg);
+  border: 1px solid var(--rl-border);
+  border-radius: 8px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-info-item:hover {
+  border-color: var(--rl-accent);
+  transform: translateY(-2px);
+}
+
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  background-color: rgba(237, 38, 56, 0.14);
+  color: var(--rl-accent);
+}
+
+.info-label {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--rl-accent);
+  margin-bottom: 0.15rem;
+}
+
+.info-value {
+  color: var(--rl-text);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.info-link {
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.info-link:hover {
+  color: var(--rl-accent);
+}
+
+/* Campus Mini Card */
+.campus-mini-card {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--rl-border);
+  aspect-ratio: 16 / 7;
+}
+
+.campus-mini-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.campus-mini-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0.85rem 1rem;
+  background: linear-gradient(180deg, rgba(9, 10, 15, 0.1) 0%, rgba(9, 10, 15, 0.9) 100%);
+}
+
+.campus-mini-tag {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--rl-accent);
+}
+
+.campus-mini-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--rl-text);
+}
+
+/* Social Pills */
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 6px;
+  background-color: var(--rl-bg);
+  border: 1px solid var(--rl-border);
+  color: var(--rl-text);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-pill:hover,
+.social-pill:focus-visible {
+  border-color: var(--rl-accent);
+  background-color: rgba(237, 38, 56, 0.12);
+  color: var(--rl-text);
+}
+
+/* Form Controls & Validation States */
+.contact-page .form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--rl-text);
+  margin-bottom: 0.45rem;
+}
+
+.redline-input {
+  background-color: var(--rl-bg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--rl-text);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.redline-input::placeholder {
+  color: #6b7280;
+}
+
+.redline-input:focus {
+  background-color: #0d0f17;
+  border-color: var(--rl-accent);
+  color: var(--rl-text);
+  box-shadow: 0 0 0 0.22rem rgba(237, 38, 56, 0.25);
+}
+
+.redline-input option {
+  background-color: var(--rl-surface);
+  color: var(--rl-text);
+}
+
+.redline-input.is-invalid {
+  border-color: #ff4d5e;
+  box-shadow: 0 0 0 0.18rem rgba(255, 77, 94, 0.22);
+}
+
+.redline-input.is-valid {
+  border-color: #22c55e;
+}
+
+.contact-page .invalid-feedback {
+  color: #ff7b88;
+  font-size: 0.85rem;
+}
+
+/* Status Notice Banner */
+.form-status-notice {
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.form-status-notice.is-success {
+  background-color: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  color: #bbf7d0;
+}
+
+.form-status-notice.is-error {
+  background-color: rgba(237, 38, 56, 0.14);
+  border: 1px solid rgba(237, 38, 56, 0.55);
+  color: #fecdd3;
+}
+
+/* FAQ Section */
+.faq-section {
+  padding: 4rem 0 4.5rem;
+  background-color: var(--rl-surface);
+  border-top: 1px solid var(--rl-border);
+}
+
+.faq-card {
+  background-color: var(--rl-bg);
+  border: 1px solid var(--rl-border);
+  border-radius: 10px;
+  padding: 1.6rem 1.4rem;
+  height: 100%;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.faq-card:hover {
+  border-color: var(--rl-accent);
+  transform: translateY(-4px);
+}
+
+.faq-title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--rl-text);
+  margin-bottom: 0.55rem;
+}
+
+.faq-text {
+  color: var(--rl-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  margin-bottom: 0;
+}
+
+/* Footer fallback styling */
+.contact-page .site-footer {
+  background-color: #06070b;
+  border-top: 1px solid var(--rl-border);
+  padding: 2.5rem 0 1.75rem;
+}
+
+.contact-page .footer-brand {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--rl-text);
+  margin-bottom: 0.35rem;
+}
+
+.contact-page .footer-note,
+.contact-page .footer-bottom {
+  color: var(--rl-muted);
+  font-size: 0.9rem;
+}
+
+.contact-page .footer-links .nav-link {
+  color: var(--rl-muted);
+  font-size: 0.92rem;
+}
+
+.contact-page .footer-links .nav-link:hover,
+.contact-page .footer-links .nav-link.active {
+  color: var(--rl-text);
+}
+
+.contact-page .footer-divider {
+  border-color: var(--rl-border);
+  margin: 1.5rem 0 1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 767.98px) {
+  .contact-hero {
+    padding: 4.25rem 0 3.25rem;
+  }
+
+  .contact-section {
+    padding: 3rem 0;
+  }
+
+  .contact-panel {
+    padding: 1.4rem;
+  }
+}
