@@ -2,28 +2,6 @@
   "use strict";
 
   document.addEventListener("DOMContentLoaded", function () {
-    var menuBtn = document.getElementById("menuBtn");
-    var allPagesMenu = document.getElementById("allPagesMenu");
-
-    if (menuBtn && allPagesMenu) {
-      menuBtn.addEventListener("click", function (event) {
-        event.stopPropagation();
-        allPagesMenu.classList.toggle("open");
-      });
-
-      document.addEventListener("click", function (event) {
-        if (!allPagesMenu.contains(event.target) && event.target !== menuBtn) {
-          allPagesMenu.classList.remove("open");
-        }
-      });
-
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") {
-          allPagesMenu.classList.remove("open");
-        }
-      });
-    }
-
     var statsSection = document.getElementById("about-stats");
     if (!statsSection) {
       return;
