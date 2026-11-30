@@ -155,42 +155,23 @@ function renderStats(entries) {
     const totalPoints = entries.reduce((s, e) => s + e.points, 0);
     const topTeam = entries[0] ? entries[0].team : "—";
 
-    strip.innerHTML = `
-        <div class="lb-stat-card">
-            <span class="lb-stat-value">${entries.length}</span>
-            <span class="lb-stat-label">Teams Competing</span>
-        </div>
-        <div class="lb-stat-card">
-            <span class="lb-stat-value">${Math.round(totalMatches)}</span>
-            <span class="lb-stat-label">Matches Played</span>
-        </div>
-        <div class="lb-stat-card">
-            <span class="lb-stat-value">${totalPoints.toLocaleString()}</span>
-            <span class="lb-stat-label">Total Points</span>
-        </div>
-        <div class="lb-stat-card">
-            <span class="lb-stat-value" style="font-size:0.95rem;">${topTeam}</span>
-            <span class="lb-stat-label">Current Leader</span>
-        </div>`;
-}
-
-// ============================================================
-// FILTER
-// ============================================================
-function renderLeaderboard(game) {
-    currentGameFilter = game;
-    const data = LEADERBOARD_BY_GAME[game] || LEADERBOARD_BY_GAME["All"];
-
-    // Re-rank if needed
-    const ranked = data.map((e, i) => ({ ...e, rank: i + 1 }));
-
-    renderPodium(ranked);
-    renderLeaderboardTable(ranked);
-    renderStats(ranked);
-
-    // Update trophy top team
-    if (ranked.length > 0) {
-        document.getElementById("lbTopTeamName").textContent = ranked[0].team;
+    if (isAll) {
+      document.title = "Leaderboard | Redline Esports";
+      if (subtitleEl) {
+        subtitleEl.textContent = "Top performers this season — All Games.";
+      }
+      contentEl.replaceChildren(
+        buildRankingsLayout(GENERAL_LEADERBOARD, { showTrophy: true })
+      );
+    } else {
+      const activeCategory = getGameCategory(gameKey);
+      document.title = `${activeCategory.name} Ranked Leaderboard | Redline Esports`;
+      if (subtitleEl) {
+        subtitleEl.textContent = `Top performers this season — ${activeCategory.name}.`;
+      }
+      contentEl.replaceChildren(
+        buildRankingsLayout(activeCategory.rankings, { showTrophy: true })
+      );
     }
 }
 

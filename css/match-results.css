@@ -94,16 +94,13 @@ main {
     color: #ffffff;
 }
 
-/* Body Layout */
-.results-body {
-    padding: 2rem 0 4rem;
-}
+/* Main Layout: Match Table
+   -------------------------------------------------------------------------- */
 
 .results-layout {
-    display: grid;
-    grid-template-columns: 1fr 240px;
-    gap: 1.5rem;
-    align-items: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.35rem;
 }
 
 @media (max-width: 920px) {
@@ -225,112 +222,8 @@ main {
     transition: all 0.2s ease;
 }
 
-.btn-view-details:hover,
-.btn-view-details:focus-visible {
-    border-color: var(--accent-red);
-    background: var(--accent-red);
-    color: #ffffff;
-}
-
-.no-results-msg {
-    text-align: center;
-    padding: 2.5rem 1rem;
-    color: var(--text-muted);
-    font-size: 0.92rem;
-}
-
-/* Responsive Table Cards on Mobile */
-@media (max-width: 767px) {
-    .results-table-card thead {
-        display: none;
-    }
-
-    .results-table-card tbody tr {
-        display: block;
-        padding: 0.75rem 0;
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    .results-table-card tbody td {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.45rem 1rem;
-        font-size: 0.85rem;
-    }
-
-    .results-table-card tbody td::before {
-        content: attr(data-label);
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--text-muted);
-        flex-shrink: 0;
-    }
-
-    .team-vs-row {
-        justify-content: flex-end;
-        text-align: right;
-    }
-
-    .filter-btn,
-    .btn-view-details,
-    .trophy-link-btn,
-    .back-pill-btn,
-    .btn-red-solid {
-        min-height: 44px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-    }
-}
-
-/* Trophy Sidebar */
-.trophy-sidebar {
-    position: sticky;
-    top: 90px;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-color);
-    border-radius: 12px;
-    padding: 1.4rem 1.1rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.65rem;
-}
-
-.trophy-img-wrap {
-    width: 145px;
-    height: 145px;
-    border-radius: 12px;
-    overflow: hidden;
-    border: 1px solid var(--border-color);
-    margin-bottom: 0.25rem;
-}
-
-.trophy-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.trophy-tag {
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    color: var(--red2);
-}
-
-.trophy-title {
-    font-size: 1.05rem;
-    font-weight: 900;
-    color: #ffd700;
-    margin: 0;
-}
+/* Match Details Modal Content
+   -------------------------------------------------------------------------- */
 
 .trophy-leader {
     font-size: 0.84rem;
@@ -385,24 +278,10 @@ main {
     background: rgba(225, 29, 46, 0.1);
 }
 
-.match-details-grid {
-    display: grid;
-    grid-template-columns: 340px 1fr;
-    gap: 1.75rem;
-    align-items: start;
-}
-
-@media (max-width: 860px) {
-    .match-details-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-.match-details-left {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
+@media (max-width: 620px) {
+  .results-page {
+    padding-top: 2rem;
+  }
 
 .details-art-card {
     position: relative;
