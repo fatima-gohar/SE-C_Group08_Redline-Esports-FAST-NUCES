@@ -147,7 +147,7 @@ const DEFAULT_ARTICLES = [
     game: "COD",
     author: "Bilal Masood",
     date: "2026-10-12",
-    image: "../images/news-cod-cup.jpg",
+    image: "../images/game-cod.jpg",
   },
   {
     id: "news-fortnite-build-cup",
@@ -158,7 +158,7 @@ const DEFAULT_ARTICLES = [
     game: "Fortnite",
     author: "Zoya Kamran",
     date: "2026-10-10",
-    image: "../images/news-fortnite-duos.jpg",
+    image: "../images/game-fortnite.jpg",
   },
 ];
 

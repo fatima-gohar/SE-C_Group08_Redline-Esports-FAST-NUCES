@@ -3,21 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090a0f">
   <title>About Us | REDLINE ESPORTS</title>
 
-  <!-- Bootstrap 5 CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Shared & Page Styles -->
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Shared & Page Stylesheets -->
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/i263154_about_us.css">
 </head>
-<body>
+<body class="about-page">
 
-  <!-- Top Accent Line -->
-  <div class="topline"></div>
-
-  <!-- Shared Header (reusable across pages) -->
+  <!-- Site Header -->
+  <div class="topline" aria-hidden="true"></div>
   <header class="nav-wrap">
     <nav class="nav" aria-label="Primary Navigation">
       <a class="brand" href="../index.html">
@@ -64,218 +62,59 @@
     </div>
   </header>
 
-  <!-- ======================================================================
-       MAIN CONTENT: ABOUT US
-       ====================================================================== -->
   <main>
-
-    <!-- Page Hero -->
-    <section class="pageHero">
-      <div class="wrap">
-        <div class="eyebrow">MORE THAN A GAME</div>
-        <h1 class="pageTitle">ABOUT <span class="red">REDLINE ESPORTS</span></h1>
-        <p class="sub">Powered by FAST NUCES, Islamabad. We are a student-run esports platform built to unite competitive gamers, celebrate talent, and push university esports to a national level.</p>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 1: Mission Split + Redline Emblem
-         Prototype #15 — left text, right visual emblem card
-         ====================================================================== -->
-    <section class="wrap section">
-      <div class="hero-split">
-
-        <!-- Left: Mission Text -->
-        <div class="hero-text">
-          <div class="eyebrow">OUR MISSION</div>
-          <h1>BRINGING THE <span class="red">CAMPUS</span> TO THE ARENA.</h1>
-          <p>
-            Redline Esports is the official esports platform of FAST NUCES (National University of Computer
-            and Emerging Sciences), Islamabad — built by students, for students. Our mission is to transform
-            campus gaming from a hobby into a structured, celebrated, and rewarding pursuit.
-          </p>
-          <p>
-            We organize inter-university tournaments, maintain fair rankings, scout new talent, and give
-            every player a stage — whether you are a first-year trying out or a seasoned competitor chasing
-            national recognition. Redline Esports is where competitive spirit meets academic ambition.
-          </p>
-          <div class="about-actions">
-            <a class="btn" href="i263154_media_gallery.html">Explore Media Gallery &nearr;</a>
-            <a class="btn ghost" href="i263154_contact_us.html">Contact Us</a>
-          </div>
-        </div>
-
-        <!-- Right: Emblem Visual Card -->
-        <div class="emblem-card">
-          <!-- ================================================================
-               IMAGE LINK 1 (Emblem Background — campus photo)
-               Update src="..." if you move this image into /images/ on GitHub.
-               ================================================================ -->
-          <img class="emblem-bg-img" src="../images/i263154_contact_us_image/contact-us-campus.jpg" alt="" aria-hidden="true">
-          <div class="emblem-inner">
-            <span class="emblem-R">R</span>
-            <h2>REDLINE ESPORTS</h2>
-            <small>FAST NUCES &bull; ISLAMABAD</small>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Stats Bar (Numbers animate when scrolled into view) -->
-      <div class="stats-bar">
-        <div class="stat-item">
-          <span class="stat-num" data-target="15" data-suffix="+">15+</span>
-          <span class="stat-label">Tournaments Hosted</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-target="5000" data-suffix="+">5000+</span>
-          <span class="stat-label">Active Players</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-target="20" data-suffix="+">20+</span>
-          <span class="stat-label">Universities Competing</span>
-        </div>
-        <div class="stat-item">
-          <span class="stat-num" data-target="4" data-suffix="">4</span>
-          <span class="stat-label">Game Titles</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 2: What We Do — Core Pillars Cards (3 columns)
-         ====================================================================== -->
-    <section class="wrap section" style="padding-top: 0;">
-      <div class="section-label">
-        <div class="eyebrow">WHAT WE DO</div>
-        <h2>BUILT FOR <span class="red">COMPETITORS</span></h2>
-        <p>From brackets to broadcasts, Redline Esports handles everything so players can focus on the game.</p>
-      </div>
-
-      <div class="cards-grid">
-
-        <!-- Card 1 -->
-        <article class="card">
-          <div class="card-img">
-            <!-- IMAGE LINK 2 -->
-            <img src="../images/i263154_media_gallery_images_used/stage-match.jpg" alt="University esports stage match">
-            <span class="card-tag">TOURNAMENTS</span>
-          </div>
-          <div class="card-body">
-            <h3>Competitive Events</h3>
-            <p>Organized intra- and inter-university tournaments across Valorant, BGMI, CS2, and EA Sports FC, with live brackets, referees, and prize pools.</p>
-          </div>
-        </article>
-
-        <!-- Card 2 -->
-        <article class="card">
-          <div class="card-img">
-            <!-- IMAGE LINK 3 -->
-            <img src="../images/i263154_media_gallery_images_used/esports-team.jpg" alt="University esports team lineup">
-            <span class="card-tag">COMMUNITY</span>
-          </div>
-          <div class="card-body">
-            <h3>Campus Squads & Rosters</h3>
-            <p>We help FAST NUCES students form rosters, find practice partners, and represent their campus with pride on a national stage.</p>
-          </div>
-        </article>
-
-        <!-- Card 3 -->
-        <article class="card">
-          <div class="card-img">
-            <!-- IMAGE LINK 4 -->
-            <img src="../images/i263154_media_gallery_images_used/champions-trophy.jpg" alt="Championship trophy celebration">
-            <span class="card-tag">LEGACY</span>
-          </div>
-          <div class="card-body">
-            <h3>Hall of Fame & Rankings</h3>
-            <p>Top performers are permanently recognized in our Hall of Fame. University rankings keep the rivalry alive every season.</p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         SECTION 3: FAST NUCES University Info
-         ====================================================================== -->
-    <section class="wrap section" style="padding-top: 0;">
-      <div class="section-label">
-        <div class="eyebrow">OUR HOME</div>
-        <h2>FAST <span class="red">UNIVERSITY</span></h2>
-      </div>
-
-      <div class="university-section">
-        <!-- ==================================================================
-             IMAGE LINK 5 (University Background)
-             Update src="..." if you move this image into /images/ on GitHub.
-             ================================================================== -->
-        <img class="uni-bg-img" src="../images/i263154_contact_us_image/contact-us-campus.jpg" alt="" aria-hidden="true">
-
-        <div class="uni-content">
-          <!-- Left: University Text -->
-          <div class="uni-text">
-            <div class="eyebrow">ABOUT FAST NUCES</div>
-            <h2>NATIONAL UNIVERSITY OF COMPUTER AND EMERGING SCIENCES</h2>
-            <p>
-              FAST NUCES (Foundation for Advancement of Science and Technology) is one of Pakistan's
-              premier technology universities, with campuses across the country. The Islamabad campus,
-              home to Redline Esports, is a hub for innovation, technology, and student-led initiatives.
-            </p>
-            <p>
-              Redline Esports was born here — from student passion, faculty support, and a shared belief
-              that competitive gaming deserves the same respect and structure as any other university sport.
-              Today, it stands as one of the most active university esports organizations in the region.
+    <!-- Hero Section -->
+    <section class="about-hero pageHero">
+      <div class="about-hero-glow" aria-hidden="true"></div>
+      <div class="wrap position-relative">
+        <div class="row">
+          <div class="col-lg-10">
+            <span class="section-eyebrow eyebrow">MORE THAN A GAME</span>
+            <h1 class="about-hero-title pageTitle">ABOUT <span class="text-redline">REDLINE</span> ESPORTS</h1>
+            <p class="about-hero-lead sub">
+              Born at FAST NUCES Islamabad, Redline Esports is a student-run competitive gaming organization
+              uniting campus players, tournament organizers, and collegiate esports talent under one banner.
             </p>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- Right: University Facts -->
-          <div class="uni-facts">
-            <div class="uni-fact">
-              <div class="uni-fact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3ZM5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82Z"/>
-                </svg>
-              </div>
-              <div>
-                <strong>University</strong>
-                <span>FAST NUCES, Islamabad Campus</span>
-              </div>
+    <!-- Mission Split Section -->
+    <section class="about-section mission-section">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <div class="col-lg-6">
+            <span class="section-eyebrow">OUR MISSION</span>
+            <h2 class="section-heading">BRINGING THE CAMPUS TO THE ARENA.</h2>
+            <p class="about-body-text">
+              At FAST NUCES Islamabad, gaming has always been more than a pastime—it is a culture of strategy,
+              teamwork, and relentless competition. Redline Esports transforms casual campus lobbies into
+              structured, high-stakes LAN and online tournaments where every student has a stage to prove their skill.
+            </p>
+            <p class="about-body-text">
+              From grassroots qualifiers to inter-university championships, we build pathways for players,
+              casters, analysts, and event producers to grow together and represent FAST-NUCES on the national stage.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="i263154_media_gallery.html" class="btn btn-redline">Explore Media Gallery</a>
+              <a href="i263154_contact_us.html" class="btn btn-outline-redline">Contact Our Team</a>
             </div>
+          </div>
 
-            <div class="uni-fact">
-              <div class="uni-fact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 2a7 7 0 0 1 7 7c0 5.2-7 13-7 13S5 14.2 5 9a7 7 0 0 1 7-7Zm0 9.5A2.5 2.5 0 1 0 12 6a2.5 2.5 0 0 0 0 5.5Z"/>
-                </svg>
+          <div class="col-lg-6">
+            <div class="emblem-card">
+              <div class="emblem-card-media">
+                <img
+                  src="../images/i263154_contact_us_image/contact-us-campus.jpg"
+                  alt="FAST NUCES Islamabad campus home of Redline Esports"
+                  class="img-fluid"
+                >
+                <div class="emblem-card-overlay"></div>
               </div>
-              <div>
-                <strong>Location</strong>
-                <span>Islamabad, Pakistan</span>
-              </div>
-            </div>
-
-            <div class="uni-fact">
-              <div class="uni-fact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M17 12h-5v5h5v-5ZM16 1v2H8V1H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-1V1h-2Zm3 18H5V8h14v11Z"/>
-                </svg>
-              </div>
-              <div>
-                <strong>Founded</strong>
-                <span>Redline Esports, Est. 2024</span>
-              </div>
-            </div>
-
-            <div class="uni-fact">
-              <div class="uni-fact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3Zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3Zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5Zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5Z"/>
-                </svg>
-              </div>
-              <div>
-                <strong>Students</strong>
-                <span>Open to all FAST NUCES students</span>
+              <div class="emblem-card-badge">
+                <span class="emblem-tag">FAST NUCES ISLAMABAD</span>
+                <p class="emblem-caption mb-0">Official Student-Run Esports Chapter</p>
               </div>
             </div>
           </div>
@@ -283,150 +122,316 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         SECTION 4: Our Values
-         ====================================================================== -->
-    <section class="wrap section" style="padding-top: 0;">
-      <div class="section-label">
-        <div class="eyebrow">WHAT DRIVES US</div>
-        <h2>OUR <span class="red">VALUES</span></h2>
-        <p>Everything we do at Redline Esports is shaped by four core values.</p>
-      </div>
-
-      <div class="values-grid">
-        <div class="value-item">
-          <div class="value-icon">🏆</div>
-          <div>
-            <h3>Excellence</h3>
-            <p>We hold every tournament, every match, and every ranking to the highest standard. If your name is on the leaderboard, you earned it.</p>
+    <!-- Animated Statistics Section -->
+    <section class="about-section stats-section" id="about-stats" aria-label="Redline Esports statistics">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-number" data-target="15" data-suffix="+">15+</div>
+              <div class="stat-label">Tournaments Hosted</div>
+            </div>
           </div>
-        </div>
-
-        <div class="value-item">
-          <div class="value-icon">🤝</div>
-          <div>
-            <h3>Inclusion</h3>
-            <p>Redline Esports is open to every student at FAST NUCES, regardless of skill level, background, or gaming experience. Everyone deserves a team.</p>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-number" data-target="5000" data-suffix="+">5000+</div>
+              <div class="stat-label">Active Players</div>
+            </div>
           </div>
-        </div>
-
-        <div class="value-item">
-          <div class="value-icon">🔥</div>
-          <div>
-            <h3>Passion</h3>
-            <p>We are students who play, students who organize, and students who care deeply about growing the esports culture in Pakistan's universities.</p>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-number" data-target="20" data-suffix="+">20+</div>
+              <div class="stat-label">Universities Competing</div>
+            </div>
           </div>
-        </div>
-
-        <div class="value-item">
-          <div class="value-icon">📈</div>
-          <div>
-            <h3>Growth</h3>
-            <p>From our first LAN event to national tournaments, we are constantly evolving — adding new games, new features, and new opportunities for players.</p>
+          <div class="col-6 col-lg-3">
+            <div class="stat-card">
+              <div class="stat-number" data-target="4" data-suffix="">4</div>
+              <div class="stat-label">Game Titles</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         SECTION 5: Meet the Team
-         ====================================================================== -->
-    <section class="wrap section" style="padding-top: 0;">
-      <div class="section-label">
-        <div class="eyebrow">THE PEOPLE BEHIND REDLINE</div>
-        <h2>MEET THE <span class="red">TEAM</span></h2>
-        <p>Redline Esports is built and run entirely by passionate FAST NUCES students.</p>
-      </div>
-
-      <!-- FOUNDER NAMES: Update these cards if the founder list changes. -->
-      <div class="team-grid">
-        <div class="team-card">
-          <div class="avatar">M</div>
-          <h3>Muhammad ABD UR Rahman Sudais</h3>
-          <span class="role">Founder</span>
+    <!-- What We Do Section -->
+    <section class="about-section what-we-do-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-eyebrow">INSIDE THE CIRCUIT</span>
+          <h2 class="section-heading">WHAT WE DO</h2>
         </div>
 
-        <div class="team-card">
-          <div class="avatar">Z</div>
-          <h3>Zohad</h3>
-          <span class="role">Founder</span>
-        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <article class="do-card">
+              <div class="do-card-img-wrap">
+                <img
+                  src="../images/i263154_media_gallery_images_used/stage-match.jpg"
+                  alt="Live LAN stage match hosted by Redline Esports"
+                  class="do-card-img"
+                >
+                <div class="do-card-overlay"></div>
+                <span class="do-card-tag">COMPETITION</span>
+              </div>
+              <div class="do-card-body">
+                <h3 class="do-card-title">Campus &amp; Inter-Uni Tournaments</h3>
+                <p class="do-card-text">
+                  We organize bracketed LAN and online championships across major competitive titles with fair rulesets and live brackets.
+                </p>
+              </div>
+            </article>
+          </div>
 
-        <div class="team-card">
-          <div class="avatar">S</div>
-          <h3>Sudais Ahmed</h3>
-          <span class="role">Founder</span>
-        </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="do-card">
+              <div class="do-card-img-wrap">
+                <img
+                  src="../images/i263154_media_gallery_images_used/esports-team.jpg"
+                  alt="University esports roster competing together"
+                  class="do-card-img"
+                >
+                <div class="do-card-overlay"></div>
+                <span class="do-card-tag">COMMUNITY</span>
+              </div>
+              <div class="do-card-body">
+                <h3 class="do-card-title">Roster Building &amp; Scrims</h3>
+                <p class="do-card-text">
+                  We connect FAST NUCES students with teammates, weekly scrimmage lobbies, and coaching to sharpen team synergy.
+                </p>
+              </div>
+            </article>
+          </div>
 
-        <div class="team-card">
-          <div class="avatar">A</div>
-          <h3>Abdullah</h3>
-          <span class="role">Founder</span>
-        </div>
-
-        <div class="team-card">
-          <div class="avatar">F</div>
-          <h3>Fatima Gohar</h3>
-          <span class="role">Founder</span>
+          <div class="col-md-12 col-lg-4">
+            <article class="do-card">
+              <div class="do-card-img-wrap">
+                <img
+                  src="../images/i263154_media_gallery_images_used/champions-trophy.jpg"
+                  alt="Champions trophy awarded at Redline Esports"
+                  class="do-card-img"
+                >
+                <div class="do-card-overlay"></div>
+                <span class="do-card-tag">PRODUCTION</span>
+              </div>
+              <div class="do-card-body">
+                <h3 class="do-card-title">Broadcasts &amp; Ranking Leagues</h3>
+                <p class="do-card-text">
+                  From shoutcasted grand finals to seasonal university leaderboards, we spotlight standout collegiate plays and champions.
+                </p>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         SECTION 6: Call to Action Strip
-         ====================================================================== -->
-    <section class="wrap section" style="padding-top: 0;">
-      <div class="cta-strip">
-        <div>
-          <h2>READY TO <span class="red">COMPETE?</span></h2>
-          <p>Register your team, join a tournament, and make your mark on the Redline Esports leaderboard. FAST NUCES students only — come represent your campus.</p>
-        </div>
-        <div class="cta-actions">
-          <a class="btn" href="register.html">Register Your Team &nearr;</a>
-          <a class="btn ghost" href="tournaments.html">View Tournaments</a>
+    <!-- Our Home / FAST University Section -->
+    <section class="about-section home-section">
+      <div class="home-bg" aria-hidden="true"></div>
+      <div class="home-overlay" aria-hidden="true"></div>
+      <div class="container position-relative">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <span class="section-eyebrow">OUR HOME</span>
+            <h2 class="section-heading">FAST UNIVERSITY</h2>
+            <p class="about-body-text">
+              Rooted at the National University of Computer and Emerging Sciences (FAST-NUCES) Islamabad Campus,
+              Redline Esports thrives inside one of Pakistan's premier technology and engineering communities.
+            </p>
+            <p class="about-body-text mb-0">
+              Our campus culture blends technical rigor with competitive drive—powering everything from custom
+              tournament operations to high-energy finals in the heart of Islamabad.
+            </p>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="fact-card">
+                  <span class="fact-label">UNIVERSITY</span>
+                  <div class="fact-value">FAST-NUCES</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="fact-card">
+                  <span class="fact-label">LOCATION</span>
+                  <div class="fact-value">Islamabad, Pakistan</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="fact-card">
+                  <span class="fact-label">FOUNDED</span>
+                  <div class="fact-value">2024 Student Chapter</div>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="fact-card">
+                  <span class="fact-label">STUDENTS</span>
+                  <div class="fact-value">5,000+ Campus Community</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Our Values Section -->
+    <section class="about-section values-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-eyebrow">WHAT DRIVES US</span>
+          <h2 class="section-heading">OUR VALUES</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3">
+            <div class="value-card">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              </div>
+              <h3 class="value-title">Excellence</h3>
+              <p class="value-text">
+                Delivering fair, well-moderated brackets and high-standard tournament production in every match.
+              </p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="value-card">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3 class="value-title">Inclusion</h3>
+              <p class="value-text">
+                Welcoming players of every skill tier and background into a respectful, toxic-free arena.
+              </p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="value-card">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+              </div>
+              <h3 class="value-title">Passion</h3>
+              <p class="value-text">
+                Fueled by genuine love for competitive gaming, clutch moments, and campus camaraderie.
+              </p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="value-card">
+              <div class="value-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              </div>
+              <h3 class="value-title">Growth</h3>
+              <p class="value-text">
+                Helping student athletes, organizers, and creators level up their skills on and off the server.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet The Team Section -->
+    <section class="about-section team-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-eyebrow">THE FOUNDERS</span>
+          <h2 class="section-heading">MEET THE TEAM</h2>
+        </div>
+
+        <div class="founder-grid">
+          <article class="founder-card">
+            <div class="founder-avatar" aria-hidden="true">MS</div>
+            <h3 class="founder-name">Muhammad ABD UR Rahman Sudais</h3>
+            <p class="founder-role">Co-Founder &amp; Operations</p>
+          </article>
+
+          <article class="founder-card">
+            <div class="founder-avatar" aria-hidden="true">ZH</div>
+            <h3 class="founder-name">Zohad</h3>
+            <p class="founder-role">Co-Founder &amp; Strategy</p>
+          </article>
+
+          <article class="founder-card">
+            <div class="founder-avatar" aria-hidden="true">SA</div>
+            <h3 class="founder-name">Sudais Ahmed</h3>
+            <p class="founder-role">Co-Founder &amp; Tournaments</p>
+          </article>
+
+          <article class="founder-card">
+            <div class="founder-avatar" aria-hidden="true">AB</div>
+            <h3 class="founder-name">Abdullah</h3>
+            <p class="founder-role">Co-Founder &amp; Community</p>
+          </article>
+
+          <article class="founder-card">
+            <div class="founder-avatar" aria-hidden="true">FG</div>
+            <h3 class="founder-name">Fatima Gohar</h3>
+            <p class="founder-role">Co-Founder &amp; Media</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="about-section cta-section">
+      <div class="container">
+        <div class="cta-box text-center">
+          <span class="section-eyebrow">STEP INTO THE ARENA</span>
+          <h2 class="section-heading">READY TO COMPETE?</h2>
+          <p class="about-body-text mx-auto cta-copy">
+            Lock in your roster, represent FAST NUCES or your university, and battle for the Redline crown.
+          </p>
+          <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
+            <a href="register.html" class="btn btn-redline btn-lg">Register Your Team</a>
+            <a href="tournaments.html" class="btn btn-outline-redline btn-lg">View Tournaments</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Shared Footer (reusable across pages) -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
-        <p class="footer-copy">&copy; 2026 Redline Esports | FAST NUCES</p>
-        <div class="footer-socials" aria-label="Social Media Links">
-          <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Discord">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/>
-            </svg>
-          </a>
-          <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M23.498 6.186a2.997 2.997 0 0 0-2.111-2.123C19.524 3.56 12 3.56 12 3.56s-7.524 0-9.387.503A2.997 2.997 0 0 0 .502 6.186C0 8.06 0 12 0 12s0 3.94.502 5.814a2.997 2.997 0 0 0 2.111 2.123c1.863.503 9.387.503 9.387.503s7.524 0 9.387-.503a2.997 2.997 0 0 0 2.111-2.123C24 15.94 24 12 24 12s0-3.94-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/>
-            </svg>
-          </a>
-          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5Zm9.15 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Z"/>
-            </svg>
-          </a>
-          <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-            </svg>
-          </a>
-        </div>
+  <!-- Shared Site Footer -->
+  <footer class="footer">
+    <div class="wrap footer-bar">
+      <div class="footer-copy">&copy; 2026 Redline Esports | FAST NUCES</div>
+      <div class="footer-socials">
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="YouTube">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+          </svg>
+        </a>
+        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Discord">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+          </svg>
+        </a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="X">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
       </div>
       <p class="mb-0 mt-2 text-center text-sm-start" style="font-size: 0.78rem; color: var(--text-muted); opacity: 0.75;">Images and videos on this page were AI-generated using Canva, Antigravity and Flow.</p>
     </div>
   </footer>
 
-  <!-- Bootstrap 5 JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <!-- Shared Header Logic -->
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Shared Header & Page Scripts -->
   <script src="../js/header.js"></script>
-  <!-- About Us Logic -->
   <script src="../js/i263154_about_us.js"></script>
 </body>
 </html>

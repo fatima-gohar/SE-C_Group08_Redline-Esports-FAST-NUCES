@@ -148,6 +148,9 @@ function createTeamCard(team) {
     divider.className = "team-divider";
     divider.setAttribute("aria-hidden", "true");
 
+    const infoEl = document.createElement("div");
+    infoEl.className = "team-card-info";
+
     const nameEl = document.createElement("h2");
     nameEl.className = "team-name";
     nameEl.textContent = team.name;
@@ -156,10 +159,18 @@ function createTeamCard(team) {
     gameBadgeEl.className = "game-badge " + getGameBadgeClass(team.game);
     gameBadgeEl.textContent = team.game;
 
+    infoEl.appendChild(nameEl);
+    infoEl.appendChild(gameBadgeEl);
+
+    const actionEl = document.createElement("span");
+    actionEl.className = "team-card-action";
+    actionEl.setAttribute("aria-hidden", "true");
+    actionEl.textContent = "View";
+
     cardBtn.appendChild(iconImg);
     cardBtn.appendChild(divider);
-    cardBtn.appendChild(nameEl);
-    cardBtn.appendChild(gameBadgeEl);
+    cardBtn.appendChild(infoEl);
+    cardBtn.appendChild(actionEl);
 
     cardBtn.addEventListener("click", function () {
         openTeamModal(team);

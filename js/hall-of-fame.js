@@ -21,6 +21,26 @@ const SCORE_WEIGHTS = {
 const INDUCTION_THRESHOLD = 10;
 const LEGEND_ELIGIBLE_SCORE = 500;
 
+/** Creates an inline SVG data-URI fallback avatar when an image file is missing. */
+function getFallbackAvatarUrl(name) {
+  const initials = String(name || "RL")
+    .split(/\s+/)
+    .map((p) => p[0] || "")
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#161924"/><circle cx="60" cy="60" r="56" fill="none" stroke="#ffd700" stroke-width="4"/><text x="60" y="70" fill="#ffffff" font-family="Arial,sans-serif" font-size="38" font-weight="bold" text-anchor="middle">${initials}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg).replace(/'/g, "%27")}`;
+}
+
+/** Resolves a legend avatar URL, falling back to an inline SVG when no portrait file exists. */
+function resolveLegendAvatar(avatar, name) {
+  if (!avatar || /^(\.\.\/)?images\/hof-.*\.jpg$/i.test(avatar)) {
+    return getFallbackAvatarUrl(name);
+  }
+  return avatar;
+}
+
 // VIVA: change here — seeded Hall of Fame inductees
 const DEFAULT_INDUCTEES = [
   {
@@ -34,7 +54,7 @@ const DEFAULT_INDUCTEES = [
     stats: { kills: 642, wins: 48, mvpAwards: 4, championships: 3 },
     bio: "Aggressive duelist who broke the Redline inter-university kill record on Ascent and Haven across three consecutive seasons.",
     quote: "First contact wins the round; discipline wins the trophy.",
-    avatar: "../images/hof-ayaan-khan.jpg",
+    avatar: getFallbackAvatarUrl("Ayaan Khan"),
   },
   {
     id: "sara-ahmed",
@@ -47,7 +67,7 @@ const DEFAULT_INDUCTEES = [
     stats: { kills: 518, wins: 44, mvpAwards: 6, championships: 2 },
     bio: "Clutch controller specialist celebrated for game-turning mid-round reads and back-to-back Grand Final MVP honours.",
     quote: "Every utility piece buys space for your team to shine.",
-    avatar: "../images/hof-sara-ahmed.jpg",
+    avatar: getFallbackAvatarUrl("Sara Ahmed"),
   },
   {
     id: "zain-malik",
@@ -60,7 +80,7 @@ const DEFAULT_INDUCTEES = [
     stats: { kills: 589, wins: 52, mvpAwards: 5, championships: 3 },
     bio: "All-around CS2 rifler and AWP hybrid known for dominant LAN composure and highest ADR in the 2025 Redline circuit.",
     quote: "Pressure is just noise until the bomb timer ticks down.",
-    avatar: "../images/hof-zain-malik.jpg",
+    avatar: getFallbackAvatarUrl("Zain Malik"),
   },
   {
     id: "bilal-qureshi",
@@ -73,7 +93,7 @@ const DEFAULT_INDUCTEES = [
     stats: { kills: 475, wins: 39, mvpAwards: 3, championships: 2 },
     bio: "Converted nine 1v3 situations during the 2025 Playoffs, earning legendary status among FAST NUCES Counter-Strike fans.",
     quote: "Stay calm, check every angle, trust your crosshair.",
-    avatar: "../images/hof-bilal-qureshi.jpg",
+    avatar: getFallbackAvatarUrl("Bilal Qureshi"),
   },
   {
     id: "maham-tariq",
@@ -86,7 +106,7 @@ const DEFAULT_INDUCTEES = [
     stats: { kills: 410, wins: 46, mvpAwards: 4, championships: 2 },
     bio: "Mastermind zone-rotator who guided COMSATS to two BGMI Chicken Dinner sweeps through relentless late-circle positioning.",
     quote: "Smart rotations beat raw aim in the final circle.",
-    avatar: "../images/hof-maham-tariq.jpg",
+    avatar: getFallbackAvatarUrl("Maham Tariq"),
   },
   {
     id: "omar-farooq",
@@ -99,7 +119,7 @@ const DEFAULT_INDUCTEES = [
     stats: { kills: 530, wins: 35, mvpAwards: 3, championships: 1 },
     bio: "Top fragger of the 2024 Redline BGMI Invitational, averaging 5.4 finishes per lobby across twelve tournament maps.",
     quote: "Commit to the push and never leave a squadmate behind.",
-    avatar: "../images/hof-omar-farooq.jpg",
+    avatar: getFallbackAvatarUrl("Omar Farooq"),
   },
   {
     id: "hira-javed",
@@ -112,7 +132,7 @@ const DEFAULT_INDUCTEES = [
     stats: { kills: 462, wins: 38, mvpAwards: 4, championships: 2 },
     bio: "Sentinel anchor who held B-site locks across Karachi and Islamabad qualifiers with unmatched consistency.",
     quote: "Defense builds the confidence that fuels every comeback.",
-    avatar: "../images/hof-hira-javed.jpg",
+    avatar: getFallbackAvatarUrl("Hira Javed"),
   },
   {
     id: "daniyal-raza",
@@ -125,7 +145,7 @@ const DEFAULT_INDUCTEES = [
     stats: { kills: 398, wins: 41, mvpAwards: 3, championships: 2 },
     bio: "Tactical caller behind UET's famed Mirage execute playbook and unbeaten 2025 group stage run.",
     quote: "Preparation turns an underdog roster into champions.",
-    avatar: "../images/hof-daniyal-raza.jpg",
+    avatar: getFallbackAvatarUrl("Daniyal Raza"),
   },
   {
     id: "taha-siddiqui",
@@ -138,7 +158,7 @@ const DEFAULT_INDUCTEES = [
     stats: { kills: 495, wins: 43, mvpAwards: 5, championships: 2 },
     bio: "Explosive assaulter and DMR sharpshooter who carried FAST-NUCES to the Autumn BGMI Finals crown.",
     quote: "Every drop is a chance to rewrite the leaderboard.",
-    avatar: "../images/hof-taha-siddiqui.jpg",
+    avatar: getFallbackAvatarUrl("Taha Siddiqui"),
   },
   {
     id: "hamza-tariq",
@@ -151,7 +171,7 @@ const DEFAULT_INDUCTEES = [
     stats: { kills: 512, wins: 40, mvpAwards: 4, championships: 2 },
     bio: "Aggressive Call of Duty Search & Destroy specialist famous for solo defuse clutches in Islamabad qualifiers.",
     quote: "Win the first gunfight and the whole lane opens up.",
-    avatar: "../images/hof-hamza-tariq.jpg",
+    avatar: getFallbackAvatarUrl("Hamza Tariq"),
   },
   {
     id: "rayyan-ahmed",
@@ -164,7 +184,7 @@ const DEFAULT_INDUCTEES = [
     stats: { kills: 468, wins: 45, mvpAwards: 3, championships: 2 },
     bio: "Consistent Fortnite box-fight tactician who topped three consecutive Redline Victory Cup endgames.",
     quote: "High ground is earned with smart builds, not wasted mats.",
-    avatar: "../images/hof-rayyan-ahmed.jpg",
+    avatar: getFallbackAvatarUrl("Rayyan Ahmed"),
   },
 ];
 
@@ -248,18 +268,6 @@ function escapeHtml(str) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
-}
-
-/** Creates an inline SVG data-URI fallback avatar when an image file is missing. */
-function getFallbackAvatarUrl(name) {
-  const initials = String(name || "RL")
-    .split(/\s+/)
-    .map((p) => p[0] || "")
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" fill="#161924"/><circle cx="60" cy="60" r="56" fill="none" stroke="#ffd700" stroke-width="4"/><text x="60" y="70" fill="#ffffff" font-family="Arial,sans-serif" font-size="38" font-weight="bold" text-anchor="middle">${initials}</text></svg>`;
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg).replace(/'/g, "%27")}`;
 }
 
 /** Tests whether browser localStorage works. */
@@ -451,6 +459,7 @@ function renderLegendsGrid() {
     .map((item) => {
       const isFav = hofState.favs.includes(item.id);
       const fallbackUrl = getFallbackAvatarUrl(item.name);
+      const avatarUrl = resolveLegendAvatar(item.avatar, item.name);
       return `
         <div class="col-12 col-md-6 col-lg-4">
           <article class="legend-card h-100 d-flex flex-column" tabindex="0" data-legend-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(item.name)}, ${escapeHtml(item.title)}, Legend Score ${item.legendScore}">
@@ -471,7 +480,7 @@ function renderLegendsGrid() {
               <div class="legend-avatar-wrap">
                 <svg class="legend-crown-icon" width="26" height="20" viewBox="0 0 24 24" fill="#ffd700" aria-hidden="true"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5z"/></svg>
                 <img
-                  src="${escapeHtml(item.avatar)}"
+                  src="${escapeHtml(avatarUrl)}"
                   alt="${escapeHtml(item.name)} — ${escapeHtml(item.title)} portrait"
                   class="legend-avatar"
                   onerror="this.onerror=null;this.src='${fallbackUrl}';"
@@ -551,6 +560,7 @@ function openLegendModal(legendId) {
 
   const score = calculateLegendScore(legend.stats);
   const fallbackUrl = getFallbackAvatarUrl(legend.name);
+  const avatarUrl = resolveLegendAvatar(legend.avatar, legend.name);
   const titleEl = document.getElementById("legendModalLabel");
   const bodyEl = document.getElementById("legendModalBody");
   if (!titleEl || !bodyEl) return;
@@ -558,7 +568,7 @@ function openLegendModal(legendId) {
   titleEl.textContent = `${legend.name} — ${legend.title}`;
   bodyEl.innerHTML = `
     <div class="d-flex flex-column flex-sm-row align-items-center gap-3 mb-4">
-      <img src="${escapeHtml(legend.avatar)}" alt="${escapeHtml(legend.name)} portrait" class="legend-avatar" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
+      <img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(legend.name)} portrait" class="legend-avatar" onerror="this.onerror=null;this.src='${fallbackUrl}';" />
       <div>
         <span class="crown-badge mb-1">${escapeHtml(legend.category)} • ${legend.year}</span>
         <h3 class="h4 mb-1">${escapeHtml(legend.name)}</h3>
@@ -756,7 +766,7 @@ function handleVoteNominee(nomineeId) {
       stats: nominee.stats || { kills: 250, wins: 22, mvpAwards: 2, championships: 1 },
       bio: nominee.bio,
       quote: "Inducted by the Redline community.",
-      avatar: `../images/hof-${nominee.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`,
+      avatar: getFallbackAvatarUrl(nominee.name),
     };
     hofState.inductees.unshift(inducted);
     writeHofStorage(HOF_KEYS.INDUCTEES, hofState.inductees);

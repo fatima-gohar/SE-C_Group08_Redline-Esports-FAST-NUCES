@@ -1,152 +1,188 @@
-/* ==========================================================================
-   REDLINE ESPORTS | FAST NUCES - Media Gallery JavaScript
-   Simple, readable vanilla JS for:
-   1. Media Gallery Filter (All / Photos / Videos)
-   2. Load More Button
-   3. Lightbox Image Preview Modal
-   ========================================================================== */
+(function () {
+  "use strict";
 
-document.addEventListener("DOMContentLoaded", function () {
-  // ------------------------------------------------------------------------
-  // 1. Media Gallery: Filter Chips & Load More Button
-  // ------------------------------------------------------------------------
-  const filterButtons = document.querySelectorAll(".chip[data-filter]");
-  const galleryCards = document.querySelectorAll(".gallery-card");
-  const loadMoreBtn = document.getElementById("loadMoreBtn");
+  document.addEventListener("DOMContentLoaded", function () {
+    var filterButtons = document.querySelectorAll(".filter-chip[data-filter]");
+    var cards = Array.prototype.slice.call(document.querySelectorAll(".gallery-card"));
+    var loadMoreBtn = document.getElementById("loadMoreBtn");
 
-  let activeFilter = "all";
-  let showAllItems = false;
-  const initialVisibleCount = 6; // Shows 3x2 grid first (matches prototype)
+    var lightbox = document.getElementById("galleryLightbox");
+    var lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+    var lightboxImage = document.getElementById("lightboxImage");
+    var lightboxVideo = document.getElementById("lightboxVideo");
+    var lightboxTitle = document.getElementById("lightboxTitle");
+    var lightboxDesc = document.getElementById("lightboxDesc");
+    var lightboxTypeBadge = document.getElementById("lightboxTypeBadge");
 
-  function updateGallery() {
-    let visibleMatches = 0;
-    let totalMatches = 0;
+    var INITIAL_LIMIT = 6;
+    var activeFilter = "all";
+    var showAllMatching = false;
+    var lastFocusedCard = null;
 
-    galleryCards.forEach(function (card) {
-      const category = card.getAttribute("data-category");
-      const matchesFilter = activeFilter === "all" || category === activeFilter;
+    function renderGallery() {
+      var matchingCards = cards.filter(function (card) {
+        var cardType = card.getAttribute("data-type");
+        return activeFilter === "all" || cardType === activeFilter;
+      });
 
-      if (matchesFilter) {
-        totalMatches++;
-        if (showAllItems || visibleMatches < initialVisibleCount) {
-          card.classList.remove("is-hidden");
-          visibleMatches++;
-        } else {
-          card.classList.add("is-hidden");
+      cards.forEach(function (card) {
+        card.classList.add("d-none");
+      });
+
+      var limit = showAllMatching ? matchingCards.length : INITIAL_LIMIT;
+      matchingCards.forEach(function (card, index) {
+        if (index < limit) {
+          card.classList.remove("d-none");
         }
-      } else {
-        card.classList.add("is-hidden");
-      }
-    });
+      });
 
-    // Hide "Load More" button once all matching items are visible
-    if (loadMoreBtn) {
-      if (showAllItems || totalMatches <= initialVisibleCount) {
-        loadMoreBtn.style.display = "none";
-      } else {
-        loadMoreBtn.style.display = "inline-flex";
+      if (loadMoreBtn) {
+        if (matchingCards.length > limit) {
+          loadMoreBtn.classList.remove("d-none");
+        } else {
+          loadMoreBtn.classList.add("d-none");
+        }
       }
     }
-  }
 
-  // Filter button click handling (All / Photos / Videos)
-  filterButtons.forEach(function (button) {
-    button.addEventListener("click", function () {
-      filterButtons.forEach(function (btn) {
-        btn.classList.remove("active");
-      });
-      button.classList.add("active");
+    function openLightbox(card) {
+      if (!lightbox) {
+        return;
+      }
 
-      activeFilter = button.getAttribute("data-filter");
-      updateGallery();
-    });
-  });
+      lastFocusedCard = card;
 
-  // Load More button click handling
-  if (loadMoreBtn) {
-    loadMoreBtn.addEventListener("click", function () {
-      showAllItems = true;
-      updateGallery();
-    });
-  }
+      var type = card.getAttribute("data-type") || "photo";
+      var src = card.getAttribute("data-src") || "";
+      var title = card.getAttribute("data-title") || "";
+      var description = card.getAttribute("data-description") || "";
 
-  // Run once on page load to set initial 6-card grid
-  updateGallery();
+      if (lightboxTitle) {
+        lightboxTitle.textContent = title;
+      }
+      if (lightboxDesc) {
+        lightboxDesc.textContent = description;
+      }
+      if (lightboxTypeBadge) {
+        lightboxTypeBadge.textContent = type.toUpperCase();
+        lightboxTypeBadge.classList.toggle("media-badge-video", type === "video");
+      }
 
-  // ------------------------------------------------------------------------
-  // 3. Lightbox Modal for Clicking Any Gallery Card (Images & Videos)
-  // ------------------------------------------------------------------------
-  const lightbox = document.getElementById("lightbox");
-  const lightboxImg = document.getElementById("lightboxImg");
-  const lightboxVideo = document.getElementById("lightboxVideo");
-  const lightboxTitle = document.getElementById("lightboxTitle");
-  const lightboxDesc = document.getElementById("lightboxDesc");
-  const lightboxTag = document.getElementById("lightboxTag");
-  const lightboxClose = document.getElementById("lightboxClose");
-
-  if (lightbox && galleryCards.length > 0) {
-    galleryCards.forEach(function (card) {
-      card.addEventListener("click", function () {
-        const img = card.querySelector("img");
-        const video = card.querySelector("video");
-        const title = card.querySelector("h3");
-        const desc = card.querySelector("p");
-        const tag = card.querySelector(".media-tag");
-
-        // FIXED: Handle <video> cards as well as <img> cards in the lightbox
-        if (video && lightboxVideo) {
-          if (lightboxImg) {
-            lightboxImg.style.display = "none";
-            lightboxImg.removeAttribute("src");
-          }
-          lightboxVideo.style.display = "block";
-          lightboxVideo.src = video.currentSrc || video.getAttribute("src");
-          lightboxVideo.poster = video.getAttribute("poster") || "";
-          lightboxVideo.play().catch(function () {});
-        } else if (img && lightboxImg) {
-          if (lightboxVideo) {
-            lightboxVideo.pause();
-            lightboxVideo.style.display = "none";
-            lightboxVideo.removeAttribute("src");
-            lightboxVideo.load();
-          }
-          lightboxImg.style.display = "block";
-          lightboxImg.src = img.src;
-          lightboxImg.alt = img.alt;
+      if (type === "video") {
+        if (lightboxImage) {
+          lightboxImage.classList.add("d-none");
+          lightboxImage.removeAttribute("src");
         }
-        if (title) lightboxTitle.textContent = title.textContent;
-        if (desc) lightboxDesc.textContent = desc.textContent;
-        if (tag) lightboxTag.textContent = tag.textContent;
+        if (lightboxVideo) {
+          lightboxVideo.classList.remove("d-none");
+          lightboxVideo.src = src;
+          lightboxVideo.currentTime = 0;
+          lightboxVideo.play().catch(function () {
+            // Autoplay may be blocked by browser policy; controls remain available.
+          });
+        }
+      } else {
+        if (lightboxVideo) {
+          lightboxVideo.pause();
+          lightboxVideo.currentTime = 0;
+          lightboxVideo.removeAttribute("src");
+          lightboxVideo.load();
+          lightboxVideo.classList.add("d-none");
+        }
+        if (lightboxImage) {
+          lightboxImage.src = src;
+          lightboxImage.alt = title;
+          lightboxImage.classList.remove("d-none");
+        }
+      }
 
-        lightbox.classList.add("open");
-      });
-    });
+      lightbox.classList.remove("d-none");
+      document.body.style.overflow = "hidden";
+      if (lightboxCloseBtn) {
+        lightboxCloseBtn.focus();
+      }
+    }
 
     function closeLightbox() {
-      lightbox.classList.remove("open");
+      if (!lightbox || lightbox.classList.contains("d-none")) {
+        return;
+      }
+
       if (lightboxVideo) {
         lightboxVideo.pause();
         lightboxVideo.currentTime = 0;
-        lightboxVideo.style.display = "none";
         lightboxVideo.removeAttribute("src");
         lightboxVideo.load();
+        lightboxVideo.classList.add("d-none");
+      }
+
+      if (lightboxImage) {
+        lightboxImage.classList.add("d-none");
+        lightboxImage.removeAttribute("src");
+      }
+
+      lightbox.classList.add("d-none");
+      document.body.style.overflow = "";
+
+      if (lastFocusedCard) {
+        lastFocusedCard.focus();
+        lastFocusedCard = null;
       }
     }
 
-    if (lightboxClose) {
-      lightboxClose.addEventListener("click", closeLightbox);
-    }
+    filterButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        activeFilter = button.getAttribute("data-filter") || "all";
+        showAllMatching = false;
 
-    lightbox.addEventListener("click", function (event) {
-      if (event.target === lightbox) {
-        closeLightbox();
-      }
+        filterButtons.forEach(function (btn) {
+          var isSelected = btn === button;
+          btn.classList.toggle("active", isSelected);
+          btn.setAttribute("aria-pressed", String(isSelected));
+        });
+
+        renderGallery();
+      });
     });
+
+    if (loadMoreBtn) {
+      loadMoreBtn.addEventListener("click", function () {
+        showAllMatching = true;
+        renderGallery();
+      });
+    }
+
+    cards.forEach(function (card) {
+      card.addEventListener("click", function () {
+        openLightbox(card);
+      });
+
+      card.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openLightbox(card);
+        }
+      });
+    });
+
+    if (lightboxCloseBtn) {
+      lightboxCloseBtn.addEventListener("click", closeLightbox);
+    }
+
+    if (lightbox) {
+      lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+          closeLightbox();
+        }
+      });
+    }
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape") {
         closeLightbox();
       }
     });
-  }
-});
+
+    renderGallery();
+  });
+})();
