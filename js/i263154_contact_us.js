@@ -2,33 +2,24 @@
   "use strict";
 
   document.addEventListener("DOMContentLoaded", function () {
-    var menuToggle = document.getElementById("allPagesToggle");
-    var menuPanel = document.getElementById("allPagesMenu");
+    var menuBtn = document.getElementById("menuBtn");
+    var allPagesMenu = document.getElementById("allPagesMenu");
 
-    function setMenuOpen(isOpen) {
-      if (!menuToggle || !menuPanel) {
-        return;
-      }
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuPanel.hidden = !isOpen;
-    }
-
-    if (menuToggle && menuPanel) {
-      menuToggle.addEventListener("click", function (event) {
+    if (menuBtn && allPagesMenu) {
+      menuBtn.addEventListener("click", function (event) {
         event.stopPropagation();
-        setMenuOpen(menuPanel.hidden);
+        allPagesMenu.classList.toggle("open");
       });
 
       document.addEventListener("click", function (event) {
-        if (!menuPanel.hidden && !menuPanel.contains(event.target) && !menuToggle.contains(event.target)) {
-          setMenuOpen(false);
+        if (!allPagesMenu.contains(event.target) && event.target !== menuBtn) {
+          allPagesMenu.classList.remove("open");
         }
       });
 
       document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && !menuPanel.hidden) {
-          setMenuOpen(false);
-          menuToggle.focus();
+        if (event.key === "Escape") {
+          allPagesMenu.classList.remove("open");
         }
       });
     }
