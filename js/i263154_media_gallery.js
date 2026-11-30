@@ -2,6 +2,37 @@
   "use strict";
 
   document.addEventListener("DOMContentLoaded", function () {
+    var menuToggle = document.getElementById("allPagesToggle");
+    var menuPanel = document.getElementById("allPagesMenu");
+
+    function setMenuOpen(isOpen) {
+      if (!menuToggle || !menuPanel) {
+        return;
+      }
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuPanel.hidden = !isOpen;
+    }
+
+    if (menuToggle && menuPanel) {
+      menuToggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setMenuOpen(menuPanel.hidden);
+      });
+
+      document.addEventListener("click", function (event) {
+        if (!menuPanel.hidden && !menuPanel.contains(event.target) && !menuToggle.contains(event.target)) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !menuPanel.hidden) {
+          setMenuOpen(false);
+          menuToggle.focus();
+        }
+      });
+    }
+
     var filterButtons = document.querySelectorAll(".filter-chip[data-filter]");
     var cards = Array.prototype.slice.call(document.querySelectorAll(".gallery-card"));
     var loadMoreBtn = document.getElementById("loadMoreBtn");

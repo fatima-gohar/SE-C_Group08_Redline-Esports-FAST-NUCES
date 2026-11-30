@@ -17,71 +17,219 @@
 body.gallery-page {
   background-color: var(--rl-bg);
   color: var(--rl-text);
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   overflow-x: hidden;
 }
 
-/* Header & Footer fallback styling (compatible with shared css/style.css) */
-.gallery-page .site-header {
-  background-color: rgba(9, 10, 15, 0.92);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--rl-border);
+/* Redline Header & All-Pages Menu */
+.topline {
+  height: 2px;
+  width: 100%;
+  background-color: #ed2638;
 }
 
-.gallery-page .brand-mark {
+.nav-wrap {
+  background-color: rgba(9, 10, 15, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #292d3b;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 62px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brandmark {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  background-color: var(--rl-accent);
-  color: var(--rl-text);
-  font-family: "Rajdhani", sans-serif;
-  font-weight: 700;
-  font-size: 1.1rem;
-  letter-spacing: 0.06em;
-  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  background-color: #ed2638;
+  color: #f7f7fb;
+  font-weight: 800;
+  font-size: 1rem;
+  border-radius: 3px;
 }
 
-.gallery-page .brand-title {
-  font-family: "Rajdhani", sans-serif;
-  font-weight: 700;
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.brand-title {
+  color: #f7f7fb;
+  font-size: 0.96rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
-  color: var(--rl-text);
+  text-transform: uppercase;
 }
 
-.gallery-page .brand-subtitle {
-  font-family: "Rajdhani", sans-serif;
-  font-weight: 600;
-  font-size: 0.85rem;
-  color: var(--rl-accent);
-  letter-spacing: 0.06em;
+.brand-sub {
+  color: #a3a7b5;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 2px;
 }
 
-.gallery-page .navbar-nav .nav-link {
-  color: var(--rl-muted);
-  font-weight: 500;
+.navlinks {
+  display: flex;
+  align-items: center;
+  gap: 1.3rem;
+}
+
+.navlinks a {
+  color: #a3a7b5;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   transition: color 0.2s ease;
 }
 
-.gallery-page .navbar-nav .nav-link:hover,
-.gallery-page .navbar-nav .nav-link.active {
-  color: var(--rl-text);
+.navlinks a:hover,
+.navlinks a:focus-visible,
+.navlinks a.active {
+  color: #f7f7fb;
 }
 
-.gallery-page .redline-dropdown {
-  background-color: var(--rl-surface-elevated);
-  border: 1px solid var(--rl-border);
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
 }
 
-.gallery-page .redline-dropdown .dropdown-item.active,
-.gallery-page .redline-dropdown .dropdown-item:active {
-  background-color: var(--rl-accent);
-  color: var(--rl-text);
+.btn.small {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.46rem 0.92rem;
+  background-color: #ed2638;
+  border: 1px solid #ed2638;
+  border-radius: 3px;
+  color: #f7f7fb;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.gallery-page .navbar-menu-btn::after {
-  display: none;
+.btn.small:hover,
+.btn.small:focus-visible {
+  background-color: #ff5360;
+  border-color: #ff5360;
+  color: #f7f7fb;
+}
+
+.menu-wrap {
+  position: relative;
+}
+
+.menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid #292d3b;
+  border-radius: 3px;
+  color: #f7f7fb;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.menu-btn:hover,
+.menu-btn:focus-visible,
+.menu-btn[aria-expanded="true"] {
+  border-color: #ed2638;
+  background-color: rgba(237, 38, 56, 0.14);
+  outline: none;
+}
+
+.all-pages-menu {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  width: 240px;
+  max-height: 75vh;
+  overflow-y: auto;
+  background-color: #191c27;
+  border: 1px solid #292d3b;
+  border-radius: 6px;
+  padding: 0.5rem 0;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  z-index: 1050;
+}
+
+.all-pages-menu .menu-title {
+  padding: 0.35rem 1rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a3a7b5;
+  border-bottom: 1px solid #292d3b;
+  margin-bottom: 0.25rem;
+}
+
+.all-pages-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.all-pages-menu a {
+  display: block;
+  padding: 0.46rem 1rem;
+  color: #a3a7b5;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.all-pages-menu a:hover,
+.all-pages-menu a:focus-visible {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #f7f7fb;
+}
+
+.all-pages-menu a.active {
+  background-color: #ed2638;
+  color: #f7f7fb;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .navlinks {
+    display: none;
+  }
 }
 
 .gallery-page .text-redline {
@@ -91,7 +239,6 @@ body.gallery-page {
 /* Shared Typography & Buttons */
 .section-eyebrow {
   display: inline-block;
-  font-family: "Rajdhani", sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.18em;
@@ -104,7 +251,6 @@ body.gallery-page {
   background-color: var(--rl-accent);
   border: 1px solid var(--rl-accent);
   color: var(--rl-text);
-  font-family: "Rajdhani", sans-serif;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -141,7 +287,6 @@ body.gallery-page {
 }
 
 .gallery-hero-title {
-  font-family: "Rajdhani", sans-serif;
   font-size: clamp(2.4rem, 5vw, 3.85rem);
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -166,7 +311,6 @@ body.gallery-page {
   background-color: var(--rl-surface);
   border: 1px solid var(--rl-border);
   color: var(--rl-muted);
-  font-family: "Rajdhani", sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -246,7 +390,6 @@ body.gallery-page {
   background-color: rgba(9, 10, 15, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: var(--rl-text);
-  font-family: "Rajdhani", sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -287,7 +430,6 @@ body.gallery-page {
 }
 
 .gallery-card-title {
-  font-family: "Rajdhani", sans-serif;
   font-size: 1.28rem;
   font-weight: 700;
   color: var(--rl-text);
@@ -376,7 +518,6 @@ body.gallery-page {
 }
 
 .lightbox-title {
-  font-family: "Rajdhani", sans-serif;
   font-size: 1.45rem;
   font-weight: 700;
   color: var(--rl-text);
@@ -389,41 +530,52 @@ body.gallery-page {
   line-height: 1.6;
 }
 
-/* Footer fallback styling */
-.gallery-page .site-footer {
+/* Compact Redline Footer */
+.footer {
   background-color: #06070b;
-  border-top: 1px solid var(--rl-border);
-  padding: 2.5rem 0 1.75rem;
+  border-top: 1px solid #292d3b;
+  padding: 1.35rem 0;
 }
 
-.gallery-page .footer-brand {
-  font-family: "Rajdhani", sans-serif;
-  font-size: 1.25rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--rl-text);
-  margin-bottom: 0.35rem;
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
 }
 
-.gallery-page .footer-note,
-.gallery-page .footer-bottom {
-  color: var(--rl-muted);
-  font-size: 0.9rem;
+.footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #a3a7b5;
+  font-size: 0.86rem;
 }
 
-.gallery-page .footer-links .nav-link {
-  color: var(--rl-muted);
-  font-size: 0.92rem;
+.footer-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.gallery-page .footer-links .nav-link:hover,
-.gallery-page .footer-links .nav-link.active {
-  color: var(--rl-text);
+.social-icon-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #292d3b;
+  border-radius: 3px;
+  color: #a3a7b5;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
-.gallery-page .footer-divider {
-  border-color: var(--rl-border);
-  margin: 1.5rem 0 1rem;
+.social-icon-link:hover,
+.social-icon-link:focus-visible {
+  border-color: #ed2638;
+  color: #f7f7fb;
+  background-color: rgba(237, 38, 56, 0.14);
 }
 
 /* Tablet & Phone Breakpoints */
@@ -452,5 +604,15 @@ body.gallery-page {
 
   .lightbox-caption {
     padding: 1rem;
+  }
+
+  .footer-bar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .btn.small {
+    padding: 0.42rem 0.72rem;
+    font-size: 0.72rem;
   }
 }
