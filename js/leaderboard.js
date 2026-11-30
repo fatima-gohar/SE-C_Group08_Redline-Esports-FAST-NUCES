@@ -24,14 +24,18 @@ document.addEventListener("DOMContentLoaded", () => {
       if (subtitleEl) {
         subtitleEl.textContent = "Top performers this season — All Games.";
       }
-      contentEl.replaceChildren(buildRankingsLayout(GENERAL_LEADERBOARD));
+      contentEl.replaceChildren(
+        buildRankingsLayout(GENERAL_LEADERBOARD, { showTrophy: true })
+      );
     } else {
       const activeCategory = getGameCategory(gameKey);
       document.title = `${activeCategory.name} Ranked Leaderboard | Redline Esports`;
       if (subtitleEl) {
         subtitleEl.textContent = `Top performers this season — ${activeCategory.name}.`;
       }
-      contentEl.replaceChildren(buildRankingsLayout(activeCategory.rankings));
+      contentEl.replaceChildren(
+        buildRankingsLayout(activeCategory.rankings, { showTrophy: true })
+      );
     }
   }
 

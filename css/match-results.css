@@ -97,14 +97,13 @@
   color: var(--white);
 }
 
-/* Two-Column Main Layout: Match Table (Left) + Trophy Card (Right)
+/* Main Layout: Match Table
    -------------------------------------------------------------------------- */
 
 .results-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2.35fr) minmax(240px, 0.95fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.35rem;
-  align-items: stretch;
 }
 
 .table-card {
@@ -204,47 +203,6 @@
   background-color: var(--red);
 }
 
-/* Right Column Trophy Card
-   -------------------------------------------------------------------------- */
-
-.trophy-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  min-height: 320px;
-  transition: border-color var(--transition);
-}
-
-.trophy-card:hover {
-  border-color: var(--red);
-}
-
-.trophy-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.trophy-caption {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  padding: 0.85rem 1rem;
-  background: linear-gradient(to top, rgba(10, 12, 18, 0.92), transparent);
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--white);
-  text-align: center;
-}
-
 /* Match Details Modal Content
    -------------------------------------------------------------------------- */
 
@@ -281,16 +239,6 @@
 
 /* Responsive Breakpoints
    -------------------------------------------------------------------------- */
-
-@media (max-width: 920px) {
-  .results-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .trophy-card {
-    max-height: 300px;
-  }
-}
 
 @media (max-width: 620px) {
   .results-page {

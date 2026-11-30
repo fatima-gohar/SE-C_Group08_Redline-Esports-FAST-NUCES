@@ -131,13 +131,16 @@ function getGameCategory(gameParam) {
 }
 
 /**
- * Builds the shared two-column Rankings table + Trophy panel layout.
+ * Builds the shared Rankings table layout, optionally with the Trophy panel.
  * @param {Array<object>} rankings
+ * @param {{ showTrophy?: boolean }} [options]
  * @returns {HTMLElement}
  */
-function buildRankingsLayout(rankings) {
+function buildRankingsLayout(rankings, { showTrophy = false } = {}) {
   const layout = document.createElement("div");
-  layout.className = "leaderboard-layout";
+  layout.className = showTrophy
+    ? "leaderboard-layout"
+    : "leaderboard-layout leaderboard-layout--single";
 
   const tableCard = document.createElement("div");
   tableCard.className = "hub-table-card";
@@ -190,21 +193,25 @@ function buildRankingsLayout(rankings) {
 
   table.append(thead, tbody);
   tableCard.appendChild(table);
+  layout.appendChild(tableCard);
 
-  const trophyCard = document.createElement("aside");
-  trophyCard.className = "trophy-card";
-  trophyCard.setAttribute("aria-label", "Division Trophy");
+  if (showTrophy) {
+    const trophyCard = document.createElement("aside");
+    trophyCard.className = "trophy-card";
+    trophyCard.setAttribute("aria-label", "Division Trophy");
 
-  const trophyImg = document.createElement("img");
-  trophyImg.src = "../images/trophy.jpg";
-  trophyImg.alt = "Redline Esports Championship Trophy";
-  trophyImg.className = "trophy-image";
+    const trophyImg = document.createElement("img");
+    trophyImg.src = "../images/trophy.jpg";
+    trophyImg.alt = "Redline Esports Championship Trophy";
+    trophyImg.className = "trophy-image";
 
-  const trophyCaption = document.createElement("span");
-  trophyCaption.className = "trophy-caption";
-  trophyCaption.textContent = "Trophy";
+    const trophyCaption = document.createElement("span");
+    trophyCaption.className = "trophy-caption";
+    trophyCaption.textContent = "Trophy";
 
-  trophyCard.append(trophyImg, trophyCaption);
-  layout.append(tableCard, trophyCard);
+    trophyCard.append(trophyImg, trophyCaption);
+    layout.appendChild(trophyCard);
+  }
+
   return layout;
 }
