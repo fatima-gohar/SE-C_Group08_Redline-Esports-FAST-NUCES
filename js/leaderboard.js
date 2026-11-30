@@ -149,30 +149,52 @@ function renderLeaderboardTable(entries) {
 // ============================================================
 // STATS STRIP
 // ============================================================
-function renderStats(entries) {
+function renderStats(entries, game) {
     const strip = document.getElementById("lbStatsStrip");
-    const totalMatches = entries.reduce((s, e) => s + e.wins + e.losses, 0) / 2;
+    const totalMatches = Math.round(entries.reduce((s, e) => s + e.wins + e.losses, 0) / 2);
     const totalPoints = entries.reduce((s, e) => s + e.points, 0);
     const topTeam = entries[0] ? entries[0].team : "—";
+    const label = game === "All" ? "All Games" : game;
 
-    if (isAll) {
-      document.title = "Leaderboard | Redline Esports";
-      if (subtitleEl) {
-        subtitleEl.textContent = "Top performers this season — All Games.";
-      }
-      contentEl.replaceChildren(
-        buildRankingsLayout(GENERAL_LEADERBOARD, { showTrophy: true })
-      );
-    } else {
-      const activeCategory = getGameCategory(gameKey);
-      document.title = `${activeCategory.name} Ranked Leaderboard | Redline Esports`;
-      if (subtitleEl) {
-        subtitleEl.textContent = `Top performers this season — ${activeCategory.name}.`;
-      }
-      contentEl.replaceChildren(
-        buildRankingsLayout(activeCategory.rankings, { showTrophy: true })
-      );
+    strip.innerHTML = `
+        <div class="lb-stat-card">
+            <span class="lb-stat-value">${entries.length}</span>
+            <span class="lb-stat-label">Teams</span>
+        </div>
+        <div class="lb-stat-card">
+            <span class="lb-stat-value">${totalMatches}</span>
+            <span class="lb-stat-label">Matches Played</span>
+        </div>
+        <div class="lb-stat-card">
+            <span class="lb-stat-value">${totalPoints.toLocaleString()}</span>
+            <span class="lb-stat-label">Total Points</span>
+        </div>
+        <div class="lb-stat-card">
+            <span class="lb-stat-value" style="font-size:0.95rem">${topTeam}</span>
+            <span class="lb-stat-label">Current Leader</span>
+        </div>
+    `;
+
+    // Update page subtitle
+    const subtitleEl = document.getElementById("lbPageSubtitle");
+    if (subtitleEl) {
+        subtitleEl.textContent = `Top performers this season — ${label}.`;
     }
+
+    // Update trophy sidebar top-team name
+    const topTeamEl = document.getElementById("lbTopTeamName");
+    if (topTeamEl) topTeamEl.textContent = topTeam;
+}
+
+// ============================================================
+// RENDER LEADERBOARD (table + podium + stats)
+// ============================================================
+function renderLeaderboard(game) {
+    currentGameFilter = game;
+    const entries = LEADERBOARD_BY_GAME[game] || LEADERBOARD_BY_GAME["All"];
+    renderPodium(entries);
+    renderLeaderboardTable(entries);
+    renderStats(entries, game);
 }
 
 function setActiveFilterBtn(clickedBtn) {

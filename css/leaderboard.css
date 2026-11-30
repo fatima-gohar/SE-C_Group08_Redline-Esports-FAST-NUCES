@@ -219,7 +219,7 @@ main {
 
 .lb-layout {
     display: grid;
-    grid-template-columns: 1fr 240px;
+    grid-template-columns: 1fr 270px;
     gap: 1.5rem;
     align-items: start;
 }
@@ -355,8 +355,8 @@ main {
 }
 
 .trophy-img-wrap {
-    width: 145px;
-    height: 145px;
+    width: 230px;
+    height: 230px;
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--border-color);
@@ -411,4 +411,12 @@ main {
 .trophy-link-btn:hover {
     background: var(--accent-red);
     color: #ffffff;
+}
+
+/* Scale trophy image down on very small screens */
+@media (max-width: 480px) {
+    .trophy-img-wrap {
+        width: 160px;
+        height: 160px;
+    }
 }
